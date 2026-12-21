@@ -4,6 +4,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { parkingAlertSubmissionSchema } from "@/lib/validations";
 import { dispatchTelegramParkingAlert } from "@/lib/telegram";
 import { sendWebPushToUser } from "@/lib/web-push";
+import { checkCooldown } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
   try {
@@ -20,7 +21,18 @@ export async function POST(request: NextRequest) {
     const { token, category, custom_message, requester_phone } = parsed.data;
 
     if (isSupabaseConfigured) {
-      const ip = request.headers.get("x-forwarded-for") || "unknown";
+      const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+      const cooldown = checkCooldown(ip, `alert:${token}`);
+      if (!cooldown.allowed) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "RATE_LIMITED",
+            message: `Please wait ${cooldown.retryAfterSeconds}s before sending another alert for this vehicle.`,
+          },
+          { status: 429 }
+        );
+      }
       const userAgent = request.headers.get("user-agent") || "unknown";
       const salt = new Date().toISOString().slice(0, 10);
       const senderHash = Buffer.from(`${ip}-${userAgent}-${salt}`).toString("base64").slice(0, 24);
