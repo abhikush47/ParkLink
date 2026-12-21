@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatTimeAgo } from "@/lib/utils";
+import { ParkedStatusCard } from "@/components/parked-status-card";
 import type { Vehicle, ParkingAlert, Notification } from "@/types/database";
 
 export default function DashboardOverviewPage() {
@@ -268,6 +269,15 @@ export default function DashboardOverviewPage() {
           </div>
         </div>
       </div>
+
+      {/* Quick Temporary Parked Status Note */}
+      {vehicles.length > 0 && (
+        <ParkedStatusCard
+          vehicleId={vehicles[0].id}
+          registrationNumber={vehicles[0].registration_number}
+          initialNote={vehicles[0].parking_location}
+        />
+      )}
 
       {/* Main Grid: Fleet Cards on Left, Recent Alerts Feed on Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

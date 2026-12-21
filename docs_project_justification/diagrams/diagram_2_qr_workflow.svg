@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" width="1100" height="420">
+<defs>
+  <style>
+    .title { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #14532D; }
+    .subtitle { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; fill: #4B5563; }
+    .box-title { font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; font-size: 14px; fill: #111827; }
+    .box-desc { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; fill: #4B5563; line-height: 1.4; }
+    .pill-text { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 11px; fill: #FFFFFF; }
+    .mono { font-family: 'Courier New', Courier, monospace; font-size: 11px; }
+    .arrow { stroke: #16A34A; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow-dash { stroke: #16A34A; stroke-width: 2; stroke-dasharray: 4,4; fill: none; }
+  </style>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+  </filter>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#16A34A"/>
+  </marker>
+  <marker id="arrowhead-accent" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#14532D"/>
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#FAFAF8" rx="8"/>
+
+<text x="40" y="45" class="title" font-size="22">Figure 2: End-to-End ParkLink QR Scanning and Resolution Workflow</text>
+<text x="40" y="70" class="subtitle">Step-by-step lifecycle from registration to physical scanning, cloud lookup, alert dispatch, and live status feedback</text>
+
+<!-- Step 1 -->
+<g transform="translate(40, 100)" filter="url(#shadow)">
+  <rect width="150" height="260" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="150" height="32" rx="10" fill="#14532D"/>
+  <rect x="0" y="20" width="150" height="12" fill="#14532D"/>
+  <text x="75" y="21" class="pill-text" text-anchor="middle">STEP 1: ENROLL</text>
+  <circle cx="75" cy="75" r="28" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="75" y="83" font-size="24" text-anchor="middle">🚗</text>
+  <text x="75" y="130" class="box-title" text-anchor="middle" font-size="12">Owner Registration</text>
+  <text x="15" y="155" class="box-desc">Owner enters vehicle make, model &amp; registration number via secure dashboard.</text>
+</g>
+
+<!-- Arrow 1-2 -->
+<path d="M 190 230 L 218 230" class="arrow" marker-end="url(#arrowhead)"/>
+
+<!-- Step 2 -->
+<g transform="translate(220, 100)" filter="url(#shadow)">
+  <rect width="150" height="260" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="150" height="32" rx="10" fill="#14532D"/>
+  <rect x="0" y="20" width="150" height="12" fill="#14532D"/>
+  <text x="75" y="21" class="pill-text" text-anchor="middle">STEP 2: TOKEN</text>
+  <circle cx="75" cy="75" r="28" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="75" y="83" font-size="24" text-anchor="middle">🔐</text>
+  <text x="75" y="130" class="box-title" text-anchor="middle" font-size="12">Token Generation</text>
+  <text x="15" y="155" class="box-desc">System assigns opaque 10-char token (e.g. wtuj2r4LVY). Printable sticker generated.</text>
+</g>
+
+<!-- Arrow 2-3 -->
+<path d="M 370 230 L 398 230" class="arrow" marker-end="url(#arrowhead)"/>
+
+<!-- Step 3 -->
+<g transform="translate(400, 100)" filter="url(#shadow)">
+  <rect width="150" height="260" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="150" height="32" rx="10" fill="#14532D"/>
+  <rect x="0" y="20" width="150" height="12" fill="#14532D"/>
+  <text x="75" y="21" class="pill-text" text-anchor="middle">STEP 3: SCAN</text>
+  <circle cx="75" cy="75" r="28" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="75" y="83" font-size="24" text-anchor="middle">📱</text>
+  <text x="75" y="130" class="box-title" text-anchor="middle" font-size="12">Visitor Camera Scan</text>
+  <text x="15" y="155" class="box-desc">Blocked visitor points native phone camera at sticker; opens permanent URL.</text>
+</g>
+
+<!-- Arrow 3-4 -->
+<path d="M 550 230 L 578 230" class="arrow" marker-end="url(#arrowhead)"/>
+
+<!-- Step 4 -->
+<g transform="translate(580, 100)" filter="url(#shadow)">
+  <rect width="150" height="260" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="150" height="32" rx="10" fill="#14532D"/>
+  <rect x="0" y="20" width="150" height="12" fill="#14532D"/>
+  <text x="75" y="21" class="pill-text" text-anchor="middle">STEP 4: PROFILE</text>
+  <circle cx="75" cy="75" r="28" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="75" y="83" font-size="24" text-anchor="middle">🌐</text>
+  <text x="75" y="130" class="box-title" text-anchor="middle" font-size="12">Dynamic Resolution</text>
+  <text x="15" y="155" class="box-desc">Server renders public profile with active contact options &amp; 1-tap alerts.</text>
+</g>
+
+<!-- Arrow 4-5 -->
+<path d="M 730 230 L 758 230" class="arrow" marker-end="url(#arrowhead)"/>
+
+<!-- Step 5 -->
+<g transform="translate(760, 100)" filter="url(#shadow)">
+  <rect width="150" height="260" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="150" height="32" rx="10" fill="#14532D"/>
+  <rect x="0" y="20" width="150" height="12" fill="#14532D"/>
+  <text x="75" y="21" class="pill-text" text-anchor="middle">STEP 5: DISPATCH</text>
+  <circle cx="75" cy="75" r="28" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="75" y="83" font-size="24" text-anchor="middle">⚡</text>
+  <text x="75" y="130" class="box-title" text-anchor="middle" font-size="12">Real-Time Notification</text>
+  <text x="15" y="155" class="box-desc">Alert dispatched to owner's Telegram &amp; Dashboard with interactive response buttons.</text>
+</g>
+
+<!-- Arrow 5-6 -->
+<path d="M 910 230 L 938 230" class="arrow" marker-end="url(#arrowhead)"/>
+
+<!-- Step 6 -->
+<g transform="translate(940, 100)" filter="url(#shadow)">
+  <rect width="150" height="260" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <rect width="150" height="32" rx="10" fill="#16A34A"/>
+  <rect x="0" y="20" width="150" height="12" fill="#16A34A"/>
+  <text x="75" y="21" class="pill-text" text-anchor="middle">STEP 6: RESOLVE</text>
+  <circle cx="75" cy="75" r="28" fill="#F0FDF4" stroke="#14532D" stroke-width="2"/>
+  <text x="75" y="83" font-size="24" text-anchor="middle">✅</text>
+  <text x="75" y="130" class="box-title" text-anchor="middle" font-size="12">Live Resolution</text>
+  <text x="15" y="155" class="box-desc">Owner taps "I'm coming"; visitor sees live confirmation without page reload.</text>
+</g>
+</svg>

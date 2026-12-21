@@ -54,7 +54,29 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 1. Delete from auth.users (cascades to profiles, vehicles, vehicle_qr_codes, etc.)
+    // 1. Clean up dependent public table rows before deleting auth.users
+    // (prevents "Database error deleting user" from foreign key constraints)
+    const { data: userVehicles } = await supabaseAdmin
+      .from("vehicles")
+      .select("id")
+      .eq("owner_id", targetUserId);
+
+    const vehicleIds = (userVehicles || []).map((v) => v.id);
+    if (vehicleIds.length > 0) {
+      await supabaseAdmin.from("parking_alerts").delete().in("vehicle_id", vehicleIds);
+      await supabaseAdmin.from("messages").delete().in("vehicle_id", vehicleIds);
+      await supabaseAdmin.from("vehicle_qr_codes").delete().in("vehicle_id", vehicleIds);
+      await supabaseAdmin.from("vehicles").delete().in("id", vehicleIds);
+    }
+
+    await supabaseAdmin.from("notifications").delete().eq("user_id", targetUserId);
+    await supabaseAdmin.from("telegram_connections").delete().eq("user_id", targetUserId);
+    await supabaseAdmin.from("telegram_link_tokens").delete().eq("user_id", targetUserId);
+    await supabaseAdmin.from("notification_preferences").delete().eq("user_id", targetUserId);
+    await supabaseAdmin.from("admin_audit_logs").delete().eq("admin_id", targetUserId);
+    await supabaseAdmin.from("profiles").delete().eq("id", targetUserId);
+
+    // 2. Delete from auth.users
     const { error: deleteError } = await supabaseAdmin.auth.admin.deleteUser(targetUserId);
 
     if (deleteError) {
@@ -64,10 +86,6 @@ export async function POST(request: NextRequest) {
         { status: 500 }
       );
     }
-
-    // 2. Explicitly ensure public table rows are cleaned up as well
-    await supabaseAdmin.from("profiles").delete().eq("id", targetUserId);
-    await supabaseAdmin.from("vehicles").delete().eq("owner_id", targetUserId);
 
     // 3. Log in admin audit logs
     await supabase.from("admin_audit_logs").insert({

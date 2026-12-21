@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
+import { WebPushToggle } from "@/components/web-push-toggle";
 import type { Profile, UserNotificationPreferences } from "@/types/database";
 
 export default function AccountSettingsPage() {
@@ -279,6 +280,9 @@ export default function AccountSettingsPage() {
           </Button>
         </div>
       </form>
+
+      {/* Browser Web Push Notifications */}
+      <WebPushToggle />
 
       {/* Telegram Bot Integration Spotlight */}
       <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

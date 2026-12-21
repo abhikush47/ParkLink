@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 550" width="1100" height="550">
+<defs>
+  <style>
+    .title { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #14532D; }
+    .subtitle { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; fill: #4B5563; }
+    .box-title { font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; font-size: 14px; fill: #111827; }
+    .box-desc { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; fill: #4B5563; line-height: 1.4; }
+    .pill-text { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 11px; fill: #FFFFFF; }
+    .mono { font-family: 'Courier New', Courier, monospace; font-size: 11px; }
+    .arrow { stroke: #16A34A; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow-dash { stroke: #16A34A; stroke-width: 2; stroke-dasharray: 4,4; fill: none; }
+  </style>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+  </filter>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#16A34A"/>
+  </marker>
+  <marker id="arrowhead-accent" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#14532D"/>
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#FAFAF8" rx="8"/>
+
+<text x="40" y="45" class="title" font-size="22">Figure 3: ParkLink End-to-End System Architecture</text>
+<text x="40" y="70" class="subtitle">Multi-tier cloud deployment topology connecting client interfaces, Next.js server runtime, Supabase BaaS, and Telegram Bot Gateway</text>
+
+<!-- Client Layer -->
+<g transform="translate(40, 100)" filter="url(#shadow)">
+  <rect width="220" height="410" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="220" height="36" rx="10" fill="#14532D"/>
+  <rect x="0" y="20" width="220" height="16" fill="#14532D"/>
+  <text x="110" y="24" class="pill-text" text-anchor="middle">CLIENT PRESENTATION LAYER</text>
+
+  <g transform="translate(15, 55)">
+    <rect width="190" height="70" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="15" y="25" class="box-title" font-size="12">Visitor Mobile Browser</text>
+    <text x="15" y="42" class="box-desc">Zero-install Safari / Chrome PWA</text>
+    <text x="15" y="58" class="mono" fill="#16A34A">/v/[token] · Next.js SSR</text>
+  </g>
+
+  <g transform="translate(15, 140)">
+    <rect width="190" height="70" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="15" y="25" class="box-title" font-size="12">Owner Management Portal</text>
+    <text x="15" y="42" class="box-desc">Dashboard, QR Manager, Alerts</text>
+    <text x="15" y="58" class="mono" fill="#16A34A">/dashboard · React + Lucide</text>
+  </g>
+
+  <g transform="translate(15, 225)">
+    <rect width="190" height="70" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="15" y="25" class="box-title" font-size="12">Super Admin Console</text>
+    <text x="15" y="42" class="box-desc">Fleet Registry, Telemetry &amp; Logs</text>
+    <text x="15" y="58" class="mono" fill="#16A34A">/admin · Role Guarded</text>
+  </g>
+
+  <g transform="translate(15, 310)">
+    <rect width="190" height="70" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="15" y="25" class="box-title" font-size="12">Telegram Native Client</text>
+    <text x="15" y="42" class="box-desc">Inline Keyboard Buttons &amp; Alerts</text>
+    <text x="15" y="58" class="mono" fill="#16A34A">iOS / Android / Desktop</text>
+  </g>
+</g>
+
+<!-- Application Server Layer -->
+<g transform="translate(310, 100)" filter="url(#shadow)">
+  <rect width="250" height="410" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <rect width="250" height="36" rx="10" fill="#14532D"/>
+  <rect x="0" y="20" width="250" height="16" fill="#14532D"/>
+  <text x="125" y="24" class="pill-text" text-anchor="middle">APPLICATION SERVER (NEXT.JS 15)</text>
+
+  <g transform="translate(15, 55)">
+    <rect width="220" height="60" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="12" y="22" class="box-title" font-size="12">Edge Middleware &amp; Routing</text>
+    <text x="12" y="38" class="box-desc">Session validation, RLS token pass,</text>
+    <text x="12" y="50" class="box-desc">Zod request schema validation</text>
+  </g>
+
+  <g transform="translate(15, 125)">
+    <rect width="220" height="60" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="12" y="22" class="box-title" font-size="12">Dynamic QR Resolver</text>
+    <text x="12" y="38" class="box-desc">Translates token to vehicle metadata;</text>
+    <text x="12" y="50" class="box-desc">Hides sensitive owner credentials</text>
+  </g>
+
+  <g transform="translate(15, 195)">
+    <rect width="220" height="60" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="12" y="22" class="box-title" font-size="12">Parking Alert Engine</text>
+    <text x="12" y="38" class="box-desc">Alert ingestion, rate limiting &amp;</text>
+    <text x="12" y="50" class="box-desc">multi-channel dispatch pipeline</text>
+  </g>
+
+  <g transform="translate(15, 265)">
+    <rect width="220" height="60" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="12" y="22" class="box-title" font-size="12">Telegram Webhook Router</text>
+    <text x="12" y="38" class="box-desc">Secret token verification, callback</text>
+    <text x="12" y="50" class="box-desc">handler, idempotent state machine</text>
+  </g>
+
+  <g transform="translate(15, 335)">
+    <rect width="220" height="60" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="12" y="22" class="box-title" font-size="12">Analytics &amp; Telemetry Aggregator</text>
+    <text x="12" y="38" class="box-desc">Audit logs, response times,</text>
+    <text x="12" y="50" class="box-desc">delivery failure logs &amp; resolution KPIs</text>
+  </g>
+</g>
+
+<!-- Backend BaaS Layer -->
+<g transform="translate(610, 100)" filter="url(#shadow)">
+  <rect width="230" height="410" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="230" height="36" rx="10" fill="#14532D"/>
+  <rect x="0" y="20" width="230" height="16" fill="#14532D"/>
+  <text x="115" y="24" class="pill-text" text-anchor="middle">MANAGED CLOUD BACKEND</text>
+
+  <g transform="translate(15, 55)">
+    <rect width="200" height="75" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="12" y="22" class="box-title" font-size="12">PostgreSQL 15 Relational DB</text>
+    <text x="12" y="38" class="box-desc">Normalized schemas: users, vehicles,</text>
+    <text x="12" y="50" class="box-desc">parking_alerts, telegram_links,</text>
+    <text x="12" y="62" class="box-desc">notification_logs, audit_history</text>
+  </g>
+
+  <g transform="translate(15, 140)">
+    <rect width="200" height="75" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="12" y="22" class="box-title" font-size="12">Row-Level Security (RLS)</text>
+    <text x="12" y="38" class="box-desc">Granular SQL policies isolating owner</text>
+    <text x="12" y="50" class="box-desc">records, protecting chat IDs,</text>
+    <text x="12" y="62" class="box-desc">and restricting public tokens</text>
+  </g>
+
+  <g transform="translate(15, 225)">
+    <rect width="200" height="75" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="12" y="22" class="box-title" font-size="12">Supabase Realtime (CDC)</text>
+    <text x="12" y="38" class="box-desc">PostgreSQL Change Data Capture</text>
+    <text x="12" y="50" class="box-desc">emits WebSocket events instantly</text>
+    <text x="12" y="62" class="box-desc">to connected browser sessions</text>
+  </g>
+
+  <g transform="translate(15, 310)">
+    <rect width="200" height="75" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="12" y="22" class="box-title" font-size="12">Supabase Auth (JWT)</text>
+    <text x="12" y="38" class="box-desc">Bcrypt password hashing,</text>
+    <text x="12" y="50" class="box-desc">secure session cookies,</text>
+    <text x="12" y="62" class="box-desc">role claim verification</text>
+  </g>
+</g>
+
+<!-- External Integrations Layer -->
+<g transform="translate(880, 100)" filter="url(#shadow)">
+  <rect width="180" height="410" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="180" height="36" rx="10" fill="#14532D"/>
+  <rect x="0" y="20" width="180" height="16" fill="#14532D"/>
+  <text x="90" y="24" class="pill-text" text-anchor="middle">EXTERNAL GATEWAYS</text>
+
+  <g transform="translate(15, 55)">
+    <rect width="150" height="100" rx="8" fill="#F0F9FF" stroke="#BAE6FD"/>
+    <text x="10" y="22" class="box-title" font-size="12">Telegram Bot API</text>
+    <text x="10" y="38" class="box-desc">sendMessage endpoint</text>
+    <text x="10" y="52" class="box-desc">Inline Keyboard markup</text>
+    <text x="10" y="66" class="box-desc">answerCallbackQuery</text>
+    <text x="10" y="80" class="box-desc">Webhook dispatch</text>
+  </g>
+
+  <g transform="translate(15, 170)">
+    <rect width="150" height="100" rx="8" fill="#FEFCE8" stroke="#FEF08A"/>
+    <text x="10" y="22" class="box-title" font-size="12">Vercel Edge Platform</text>
+    <text x="10" y="38" class="box-desc">Global Anycast DNS</text>
+    <text x="10" y="52" class="box-desc">DDoS mitigation</text>
+    <text x="10" y="66" class="box-desc">HTTPS termination</text>
+    <text x="10" y="80" class="box-desc">Zero-downtime deploys</text>
+  </g>
+
+  <g transform="translate(15, 285)">
+    <rect width="150" height="100" rx="8" fill="#FDF4FF" stroke="#F5D0FE"/>
+    <text x="10" y="22" class="box-title" font-size="12">Future Integrations</text>
+    <text x="10" y="38" class="box-desc">SMS Fallback Gateway</text>
+    <text x="10" y="52" class="box-desc">Campus ANPR Cameras</text>
+    <text x="10" y="66" class="box-desc">WhatsApp Cloud API</text>
+    <text x="10" y="80" class="box-desc">Campus Boom Barrier IoT</text>
+  </g>
+</g>
+
+<!-- Connectors -->
+<path d="M 260 200 L 308 200" class="arrow" marker-end="url(#arrowhead)"/>
+<path d="M 560 200 L 608 200" class="arrow" marker-end="url(#arrowhead)"/>
+<path d="M 560 300 L 878 120" class="arrow" marker-end="url(#arrowhead)"/>
+<path d="M 880 140 L 562 380" class="arrow-dash"/>
+<path d="M 610 340 L 262 250" class="arrow" marker-end="url(#arrowhead)"/>
+</svg>

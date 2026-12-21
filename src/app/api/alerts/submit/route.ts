@@ -3,6 +3,7 @@ import { createClientServer, createAdminClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { parkingAlertSubmissionSchema } from "@/lib/validations";
 import { dispatchTelegramParkingAlert } from "@/lib/telegram";
+import { sendWebPushToUser } from "@/lib/web-push";
 
 export async function POST(request: NextRequest) {
   try {
@@ -60,6 +61,23 @@ export async function POST(request: NextRequest) {
           await dispatchTelegramParkingAlert(alertId, {
             requesterPhone: requester_phone?.trim(),
           });
+
+          // Dispatch Web Push notification
+          if (admin) {
+            const { data: alertRow } = await admin
+              .from("parking_alerts")
+              .select("alert_type, vehicle:vehicles(owner_id, registration_number)")
+              .eq("id", alertId)
+              .single();
+            const v = Array.isArray(alertRow?.vehicle) ? alertRow.vehicle[0] : alertRow?.vehicle;
+            if (v?.owner_id) {
+              await sendWebPushToUser(v.owner_id, {
+                title: `🚨 Parking Alert: ${v.registration_number || "Your Vehicle"}`,
+                body: `Issue: ${alertRow?.alert_type || "Attention needed"}. Tap to respond.`,
+                url: "/dashboard/alerts",
+              });
+            }
+          }
         } catch (dispatchErr) {
           console.warn("[Telegram Dispatch Warning]", dispatchErr);
         }

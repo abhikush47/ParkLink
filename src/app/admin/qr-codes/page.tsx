@@ -168,7 +168,7 @@ export default function AdminQRCodesPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => handleAdminRotate(qr.id, qr.vehicle_id)}
-                      className="text-[11px] h-7 border-slate-700 text-slate-200"
+                      className="text-[11px] h-7 bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200"
                     >
                       <RefreshCw className="mr-1 h-3 w-3" /> Rotate Token
                     </Button>

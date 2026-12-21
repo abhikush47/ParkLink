@@ -130,7 +130,7 @@ export default function AdminTelegramPage() {
             variant="outline"
             size="sm"
             onClick={fetchStats}
-            className="text-xs border-slate-700 hover:bg-slate-800"
+            className="text-xs bg-slate-900 border-slate-700 text-slate-200 hover:bg-slate-800"
           >
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Refresh telemetry
@@ -229,7 +229,7 @@ export default function AdminTelegramPage() {
                   size="sm"
                   variant="outline"
                   onClick={copyWebhookUrl}
-                  className="h-8 px-2.5 text-xs border-slate-700"
+                  className="h-8 px-2.5 text-xs bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200"
                 >
                   {copiedWebhook ? (
                     <Check className="h-3.5 w-3.5 text-emerald-400" />

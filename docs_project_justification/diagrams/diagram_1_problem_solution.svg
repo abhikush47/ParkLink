@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" width="1100" height="480">
+<defs>
+  <style>
+    .title { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #14532D; }
+    .subtitle { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; fill: #4B5563; }
+    .box-title { font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; font-size: 14px; fill: #111827; }
+    .box-desc { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; fill: #4B5563; line-height: 1.4; }
+    .pill-text { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 11px; fill: #FFFFFF; }
+    .mono { font-family: 'Courier New', Courier, monospace; font-size: 11px; }
+    .arrow { stroke: #16A34A; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow-dash { stroke: #16A34A; stroke-width: 2; stroke-dasharray: 4,4; fill: none; }
+  </style>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+  </filter>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#16A34A"/>
+  </marker>
+  <marker id="arrowhead-accent" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#14532D"/>
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#FAFAF8" rx="8"/>
+
+<!-- Header -->
+<text x="40" y="45" class="title" font-size="22">Figure 1: Problem-to-Solution Conceptual Framework</text>
+<text x="40" y="70" class="subtitle">Contrast between conventional parking confrontation versus ParkLink privacy-preserving digital mediation</text>
+
+<!-- Left Column: Conventional Problem -->
+<g transform="translate(40, 100)" filter="url(#shadow)">
+  <rect width="310" height="340" rx="12" fill="#FFFFFF" stroke="#EF4444" stroke-width="2"/>
+  <rect width="310" height="42" rx="12" fill="#FEE2E2"/>
+  <rect x="0" y="30" width="310" height="12" fill="#FEE2E2"/>
+  <text x="20" y="27" font-family="Montserrat, Arial" font-weight="700" font-size="14" fill="#991B1B">CONVENTIONAL PARKING ISSUES</text>
+  
+  <!-- Points -->
+  <g transform="translate(20, 65)">
+    <circle cx="12" cy="12" r="10" fill="#F87171"/>
+    <text x="12" y="16" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">✕</text>
+    <text x="32" y="15" class="box-title" font-size="13">Blocked / Obstructed Vehicles</text>
+    <text x="32" y="32" class="box-desc">Owner is away in class, office or shopping; no obvious point of contact.</text>
+  </g>
+
+  <g transform="translate(20, 130)">
+    <circle cx="12" cy="12" r="10" fill="#F87171"/>
+    <text x="12" y="16" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">✕</text>
+    <text x="32" y="15" class="box-title" font-size="13">Exposed Mobile Numbers</text>
+    <text x="32" y="32" class="box-desc">Paper windshield slips risk spam, identity harvesting, harassment &amp; loss of privacy.</text>
+  </g>
+
+  <g transform="translate(20, 195)">
+    <circle cx="12" cy="12" r="10" fill="#F87171"/>
+    <text x="12" y="16" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">✕</text>
+    <text x="32" y="15" class="box-title" font-size="13">Inefficient Manual Escalation</text>
+    <text x="32" y="32" class="box-desc">Searching for guards, public shouting, WhatsApp group broadcast delays (20-45 min).</text>
+  </g>
+
+  <g transform="translate(20, 260)">
+    <circle cx="12" cy="12" r="10" fill="#F87171"/>
+    <text x="12" y="16" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">✕</text>
+    <text x="32" y="15" class="box-title" font-size="13">Confrontation &amp; Zero Analytics</text>
+    <text x="32" y="32" class="box-desc">Heated arguments; no central record of campus parking bottlenecks.</text>
+  </g>
+</g>
+
+<!-- Center Column: ParkLink Platform Engine -->
+<g transform="translate(390, 100)" filter="url(#shadow)">
+  <rect width="320" height="340" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.5"/>
+  <rect width="320" height="42" rx="12" fill="#14532D"/>
+  <rect x="0" y="30" width="320" height="12" fill="#14532D"/>
+  <text x="20" y="27" font-family="Montserrat, Arial" font-weight="700" font-size="14" fill="#FFFFFF">PARKLINK CLOUD MEDIATOR</text>
+
+  <g transform="translate(20, 65)">
+    <rect width="280" height="50" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="15" y="22" font-family="Montserrat, Arial" font-weight="600" font-size="12" fill="#14532D">1. Dynamic Opaque QR Token</text>
+    <text x="15" y="38" font-family="Arial" font-size="11" fill="#4B5563">Permanent URL mapping; no personal data in QR code.</text>
+  </g>
+
+  <g transform="translate(20, 128)">
+    <rect width="280" height="50" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="15" y="22" font-family="Montserrat, Arial" font-weight="600" font-size="12" fill="#14532D">2. Privacy-Preserving Proxy</text>
+    <text x="15" y="38" font-family="Arial" font-size="11" fill="#4B5563">Anonymous web interface; phone numbers hidden by default.</text>
+  </g>
+
+  <g transform="translate(20, 191)">
+    <rect width="280" height="50" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="15" y="22" font-family="Montserrat, Arial" font-weight="600" font-size="12" fill="#14532D">3. Real-Time Event Dispatch</text>
+    <text x="15" y="38" font-family="Arial" font-size="11" fill="#4B5563">WebSockets + Telegram Bot API push with interactive action buttons.</text>
+  </g>
+
+  <g transform="translate(20, 254)">
+    <rect width="280" height="50" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="15" y="22" font-family="Montserrat, Arial" font-weight="600" font-size="12" fill="#14532D">4. Audited Lifecycle &amp; Telemetry</text>
+    <text x="15" y="38" font-family="Arial" font-size="11" fill="#4B5563">State progression (Pending → Responding → Resolved).</text>
+  </g>
+</g>
+
+<!-- Right Column: Transformed Resolution -->
+<g transform="translate(750, 100)" filter="url(#shadow)">
+  <rect width="310" height="340" rx="12" fill="#FFFFFF" stroke="#14532D" stroke-width="2"/>
+  <rect width="310" height="42" rx="12" fill="#DCFCE7"/>
+  <rect x="0" y="30" width="310" height="12" fill="#DCFCE7"/>
+  <text x="20" y="27" font-family="Montserrat, Arial" font-weight="700" font-size="14" fill="#14532D">MEASURABLE OUTCOMES</text>
+
+  <g transform="translate(20, 65)">
+    <circle cx="12" cy="12" r="10" fill="#22C55E"/>
+    <text x="12" y="16" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+    <text x="32" y="15" class="box-title" font-size="13">Zero App Installation</text>
+    <text x="32" y="32" class="box-desc">Visitor scans via default iOS/Android camera in under 3 seconds.</text>
+  </g>
+
+  <g transform="translate(20, 130)">
+    <circle cx="12" cy="12" r="10" fill="#22C55E"/>
+    <text x="12" y="16" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+    <text x="32" y="15" class="box-title" font-size="13">Complete Owner Privacy</text>
+    <text x="32" y="32" class="box-desc">Owner phone/identity stays protected behind encrypted database &amp; proxy.</text>
+  </g>
+
+  <g transform="translate(20, 195)">
+    <circle cx="12" cy="12" r="10" fill="#22C55E"/>
+    <text x="12" y="16" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+    <text x="32" y="15" class="box-title" font-size="13">Sub-Second Dispatch</text>
+    <text x="32" y="32" class="box-desc">Push notifications delivered instantly; 1-tap owner feedback buttons.</text>
+  </g>
+
+  <g transform="translate(20, 260)">
+    <circle cx="12" cy="12" r="10" fill="#22C55E"/>
+    <text x="12" y="16" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+    <text x="32" y="15" class="box-title" font-size="13">Campus Spatial Intelligence</text>
+    <text x="32" y="32" class="box-desc">Institutional admin analyzes peak bottleneck zones and response telemetry.</text>
+  </g>
+</g>
+
+<!-- Connectors -->
+<path d="M 350 270 L 388 270" class="arrow" marker-end="url(#arrowhead)"/>
+<path d="M 710 270 L 748 270" class="arrow" marker-end="url(#arrowhead)"/>
+</svg>

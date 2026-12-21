@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" width="1100" height="480">
+<defs>
+  <style>
+    .title { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #14532D; }
+    .subtitle { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; fill: #4B5563; }
+    .box-title { font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; font-size: 14px; fill: #111827; }
+    .box-desc { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; fill: #4B5563; line-height: 1.4; }
+    .pill-text { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 11px; fill: #FFFFFF; }
+    .mono { font-family: 'Courier New', Courier, monospace; font-size: 11px; }
+    .arrow { stroke: #16A34A; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow-dash { stroke: #16A34A; stroke-width: 2; stroke-dasharray: 4,4; fill: none; }
+  </style>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+  </filter>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#16A34A"/>
+  </marker>
+  <marker id="arrowhead-accent" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#14532D"/>
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#FAFAF8" rx="8"/>
+
+<text x="40" y="45" class="title" font-size="22">Figure 10: Multi-Campus Enterprise Scalability Architecture</text>
+<text x="40" y="70" class="subtitle">Future architectural expansion supporting multi-institution multi-tenancy, edge caching, IoT gates, and enterprise fleet management</text>
+
+<!-- Tier 1: Client Ingress &amp; Edge -->
+<g transform="translate(40, 100)" filter="url(#shadow)">
+  <rect width="230" height="340" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="230" height="32" rx="10" fill="#14532D"/>
+  <text x="115" y="21" class="pill-text" text-anchor="middle">EDGE CACHING &amp; INGRESS</text>
+
+  <g transform="translate(15, 50)">
+    <rect width="200" height="75" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="12" y="22" class="box-title" font-size="12">Global Anycast CDN</text>
+    <text x="12" y="38" class="box-desc">Edge caching of public vehicle</text>
+    <text x="12" y="52" class="box-desc">metadata; &lt;50ms response</text>
+    <text x="12" y="66" class="box-desc">for global QR scans</text>
+  </g>
+
+  <g transform="translate(15, 140)">
+    <rect width="200" height="75" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="12" y="22" class="box-title" font-size="12">DDoS &amp; Bot Scrubbing</text>
+    <text x="12" y="38" class="box-desc">Cloudflare edge rate limiting</text>
+    <text x="12" y="52" class="box-desc">and IP reputation scoring to</text>
+    <text x="12" y="66" class="box-desc">prevent spam alert floods</text>
+  </g>
+
+  <g transform="translate(15, 230)">
+    <rect width="200" height="85" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="12" y="22" class="box-title" font-size="12">Campus Subdomains</text>
+    <text x="12" y="38" class="mono" fill="#16A34A">kiit.parklink.app</text>
+    <text x="12" y="52" class="mono" fill="#16A34A">corporate.parklink.app</text>
+    <text x="12" y="66" class="box-desc">Tenant-isolated routing</text>
+  </g>
+</g>
+
+<!-- Tier 2: Microservices &amp; Core -->
+<g transform="translate(310, 100)" filter="url(#shadow)">
+  <rect width="240" height="340" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <rect width="240" height="32" rx="10" fill="#14532D"/>
+  <text x="120" y="21" class="pill-text" text-anchor="middle">APPLICATION MICROSERVICES</text>
+
+  <g transform="translate(15, 50)">
+    <rect width="210" height="60" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="10" y="20" class="box-title" font-size="12">Identity &amp; QR Microservice</text>
+    <text x="10" y="36" class="box-desc">High-throughput token issuer</text>
+    <text x="10" y="50" class="box-desc">with cryptographic salt rotation</text>
+  </g>
+
+  <g transform="translate(15, 120)">
+    <rect width="210" height="60" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="10" y="20" class="box-title" font-size="12">Event Bus &amp; Queue (Redis)</text>
+    <text x="10" y="36" class="box-desc">BullMQ / Celery distributed</text>
+    <text x="10" y="50" class="box-desc">queue for burst traffic smoothing</text>
+  </g>
+
+  <g transform="translate(15, 190)">
+    <rect width="210" height="60" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="10" y="20" class="box-title" font-size="12">Multi-Channel Dispatcher</text>
+    <text x="10" y="36" class="box-desc">Telegram, WhatsApp Business,</text>
+    <text x="10" y="50" class="box-desc">SMS failover &amp; mobile push</text>
+  </g>
+
+  <g transform="translate(15, 260)">
+    <rect width="210" height="60" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="10" y="20" class="box-title" font-size="12">Spatial Analytics Engine</text>
+    <text x="10" y="36" class="box-desc">PostGIS spatial query support</text>
+    <text x="10" y="50" class="box-desc">for real-time parking heatmaps</text>
+  </g>
+</g>
+
+<!-- Tier 3: Partitioned Data -->
+<g transform="translate(590, 100)" filter="url(#shadow)">
+  <rect width="230" height="340" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="230" height="32" rx="10" fill="#14532D"/>
+  <text x="115" y="21" class="pill-text" text-anchor="middle">PARTITIONED STORAGE</text>
+
+  <g transform="translate(15, 50)">
+    <rect width="200" height="80" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="10" y="22" class="box-title" font-size="12">Multi-Tenant PostgreSQL</text>
+    <text x="10" y="38" class="box-desc">Tenant-scoped schemas with</text>
+    <text x="10" y="52" class="box-desc">Row-Level Security and</text>
+    <text x="10" y="66" class="box-desc">read replicas for high query loads</text>
+  </g>
+
+  <g transform="translate(15, 145)">
+    <rect width="200" height="80" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="10" y="22" class="box-title" font-size="12">TimescaleDB Incident Store</text>
+    <text x="10" y="38" class="box-desc">Time-series hypertable for</text>
+    <text x="10" y="52" class="box-desc">millions of historical scan events</text>
+    <text x="10" y="66" class="box-desc">and longitudinal parking analytics</text>
+  </g>
+
+  <g transform="translate(15, 240)">
+    <rect width="200" height="80" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="10" y="22" class="box-title" font-size="12">Cold Data S3 Archive</text>
+    <text x="10" y="38" class="box-desc">Encrypted audit logs older</text>
+    <text x="10" y="52" class="box-desc">than 90 days for compliance</text>
+    <text x="10" y="66" class="box-desc">and long-term research records</text>
+  </g>
+</g>
+
+<!-- Tier 4: Smart Campus IoT -->
+<g transform="translate(860, 100)" filter="url(#shadow)">
+  <rect width="200" height="340" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="200" height="32" rx="10" fill="#14532D"/>
+  <text x="100" y="21" class="pill-text" text-anchor="middle">CAMPUS IOT &amp; HARDWARE</text>
+
+  <g transform="translate(15, 50)">
+    <rect width="170" height="80" rx="6" fill="#FEFCE8" stroke="#FEF08A"/>
+    <text x="10" y="22" class="box-title" font-size="12">Smart Barrier Gates</text>
+    <text x="10" y="38" class="box-desc">MQTT / HTTP webhooks</text>
+    <text x="10" y="52" class="box-desc">triggering physical gate</text>
+    <text x="10" y="66" class="box-desc">arm lift on verified scan</text>
+  </g>
+
+  <g transform="translate(15, 145)">
+    <rect width="170" height="80" rx="6" fill="#FEFCE8" stroke="#FEF08A"/>
+    <text x="10" y="22" class="box-title" font-size="12">ANPR Camera Sync</text>
+    <text x="10" y="38" class="box-desc">Automatic license plate</text>
+    <text x="10" y="52" class="box-desc">recognition correlating</text>
+    <text x="10" y="66" class="box-desc">physical entry with QR tokens</text>
+  </g>
+
+  <g transform="translate(15, 240)">
+    <rect width="170" height="80" rx="6" fill="#FEFCE8" stroke="#FEF08A"/>
+    <text x="10" y="22" class="box-title" font-size="12">Patrol Handheld PWA</text>
+    <text x="10" y="38" class="box-desc">Campus security mobile</text>
+    <text x="10" y="52" class="box-desc">app for rapid incident tag</text>
+    <text x="10" y="66" class="box-desc">and unauthorized parking tow</text>
+  </g>
+</g>
+
+<!-- Connectors -->
+<path d="M 270 200 L 308 200" class="arrow" marker-end="url(#arrowhead)"/>
+<path d="M 550 200 L 588 200" class="arrow" marker-end="url(#arrowhead)"/>
+<path d="M 820 200 L 858 200" class="arrow" marker-end="url(#arrowhead)"/>
+</svg>

@@ -72,26 +72,15 @@ export default function AdminUsersPage() {
   const handleToggleAdmin = async (userId: string, currentRole: string) => {
     const newRole = currentRole === "admin" ? "user" : "admin";
     try {
-      const supabase = createClient();
-      const { error } = await supabase
-        .from("profiles")
-        .update({ role: newRole })
-        .eq("id", userId);
+      const res = await fetch("/api/admin/users/role", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ targetUserId: userId, newRole }),
+      });
 
-      if (error) throw error;
-
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (user) {
-        await supabase.from("admin_audit_logs").insert({
-          admin_id: user.id,
-          action: "UPDATE_USER_ROLE",
-          target_type: "profile",
-          target_id: userId,
-          metadata: { old_role: currentRole, new_role: newRole },
-        });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || data.error || "Failed to update role");
       }
 
       setUsers((prev) =>
@@ -301,7 +290,7 @@ export default function AdminUsersPage() {
                             variant="outline"
                             size="sm"
                             onClick={() => handleToggleAdmin(user.id, user.role)}
-                            className="text-[11px] h-8 rounded-lg border-slate-700 text-slate-200 hover:bg-slate-800"
+                            className="text-[11px] h-8 rounded-lg bg-slate-900 border-slate-700 text-slate-200 hover:bg-slate-800"
                           >
                             {user.role === "admin" ? "Revoke Admin" : "Make Admin"}
                           </Button>
@@ -334,6 +323,7 @@ export default function AdminUsersPage() {
         onOpenChange={(open) => {
           if (!open) setUserToDelete(null);
         }}
+        className="bg-slate-950 border-slate-800 text-white"
       >
         <DialogHeader>
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-rose-950 text-rose-500 border border-rose-800 mb-2">
@@ -369,7 +359,7 @@ export default function AdminUsersPage() {
             variant="outline"
             onClick={() => setUserToDelete(null)}
             disabled={isDeleting}
-            className="text-xs rounded-lg border-slate-700 text-slate-300"
+            className="text-xs rounded-lg bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300"
           >
             Cancel
           </Button>

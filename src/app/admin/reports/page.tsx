@@ -136,7 +136,7 @@ export default function AdminReportsPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => handleResolve(r.id, "dismissed")}
-                      className="text-xs h-8 border-slate-700 text-slate-300"
+                      className="text-xs h-8 bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300"
                     >
                       Dismiss
                     </Button>

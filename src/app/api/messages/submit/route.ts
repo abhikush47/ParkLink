@@ -3,6 +3,8 @@ import { createClientServer } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { anonymousMessageSubmissionSchema } from "@/lib/validations";
 import { dispatchTelegramAnonymousMessage } from "@/lib/telegram";
+import { sendWebPushToUser } from "@/lib/web-push";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(request: NextRequest) {
   try {
@@ -47,6 +49,23 @@ export async function POST(request: NextRequest) {
       if (data.message_id) {
         try {
           await dispatchTelegramAnonymousMessage(data.message_id);
+
+          const admin = createAdminClient();
+          if (admin) {
+            const { data: msgRow } = await admin
+              .from("messages")
+              .select("message_text, vehicle:vehicles(owner_id, registration_number)")
+              .eq("id", data.message_id)
+              .single();
+            const v = Array.isArray(msgRow?.vehicle) ? msgRow.vehicle[0] : msgRow?.vehicle;
+            if (v?.owner_id) {
+              await sendWebPushToUser(v.owner_id, {
+                title: `💬 New Message: ${v.registration_number || "Your Vehicle"}`,
+                body: msgRow?.message_text || "You received an anonymous message.",
+                url: "/dashboard/messages",
+              });
+            }
+          }
         } catch (tgErr) {
           console.error("[Telegram Anonymous Message Dispatch Error]", tgErr);
         }

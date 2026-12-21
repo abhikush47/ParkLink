@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400">
+<defs>
+  <style>
+    .title { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #14532D; }
+    .subtitle { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; fill: #4B5563; }
+    .box-title { font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; font-size: 14px; fill: #111827; }
+    .box-desc { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; fill: #4B5563; line-height: 1.4; }
+    .pill-text { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 11px; fill: #FFFFFF; }
+    .mono { font-family: 'Courier New', Courier, monospace; font-size: 11px; }
+    .arrow { stroke: #16A34A; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow-dash { stroke: #16A34A; stroke-width: 2; stroke-dasharray: 4,4; fill: none; }
+  </style>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+  </filter>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#16A34A"/>
+  </marker>
+  <marker id="arrowhead-accent" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#14532D"/>
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#FAFAF8" rx="8"/>
+
+<text x="40" y="45" class="title" font-size="22">Figure 5: Parking Alert State Machine Lifecycle</text>
+<text x="40" y="70" class="subtitle">Deterministic progression of parking alert statuses with guard conditions and idempotent state transitions</text>
+
+<!-- Pending -->
+<g transform="translate(50, 130)" filter="url(#shadow)">
+  <rect width="180" height="120" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="90" y="35" font-family="Montserrat, Arial" font-weight="700" font-size="14" fill="#92400E" text-anchor="middle">PENDING</text>
+  <text x="20" y="65" class="box-desc">Alert submitted by scanner.</text>
+  <text x="20" y="80" class="box-desc">Telegram notification sent.</text>
+  <text x="20" y="95" class="box-desc">SLA timer initialized.</text>
+</g>
+
+<!-- Owner Responding -->
+<g transform="translate(320, 130)" filter="url(#shadow)">
+  <rect width="200" height="120" rx="10" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+  <text x="100" y="35" font-family="Montserrat, Arial" font-weight="700" font-size="14" fill="#1E40AF" text-anchor="middle">OWNER_RESPONDING</text>
+  <text x="20" y="65" class="box-desc">Owner taps "I'm coming".</text>
+  <text x="20" y="80" class="box-desc">Scanner sees owner transit.</text>
+  <text x="20" y="95" class="box-desc">Telegram button toggled.</text>
+</g>
+
+<!-- Delayed -->
+<g transform="translate(320, 280)" filter="url(#shadow)">
+  <rect width="200" height="90" rx="10" fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+  <text x="100" y="30" font-family="Montserrat, Arial" font-weight="700" font-size="14" fill="#991B1B" text-anchor="middle">DELAYED (NEED 5 MIN)</text>
+  <text x="20" y="55" class="box-desc">Owner is detained; informs</text>
+  <text x="20" y="70" class="box-desc">scanner of short delay.</text>
+</g>
+
+<!-- Resolved -->
+<g transform="translate(620, 130)" filter="url(#shadow)">
+  <rect width="190" height="120" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="95" y="35" font-family="Montserrat, Arial" font-weight="700" font-size="14" fill="#14532D" text-anchor="middle">RESOLVED</text>
+  <text x="20" y="65" class="box-desc">Vehicle moved / issue fixed.</text>
+  <text x="20" y="80" class="box-desc">Final resolution logged.</text>
+  <text x="20" y="95" class="box-desc">Reopening blocked.</text>
+</g>
+
+<!-- Cancelled -->
+<g transform="translate(880, 130)" filter="url(#shadow)">
+  <rect width="170" height="120" rx="10" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+  <text x="85" y="35" font-family="Montserrat, Arial" font-weight="700" font-size="14" fill="#374151" text-anchor="middle">CANCELLED</text>
+  <text x="20" y="65" class="box-desc">Scanner departed early or</text>
+  <text x="20" y="80" class="box-desc">alert submitted in error.</text>
+  <text x="20" y="95" class="box-desc">Audited &amp; archived.</text>
+</g>
+
+<!-- State Transitions -->
+<path d="M 230 190 L 318 190" class="arrow" marker-end="url(#arrowhead)"/>
+<text x="274" y="180" font-size="10" font-family="Arial" fill="#1E40AF" text-anchor="middle">I'm coming</text>
+
+<path d="M 140 250 L 140 325 L 318 325" class="arrow" marker-end="url(#arrowhead)"/>
+<text x="230" y="318" font-size="10" font-family="Arial" fill="#991B1B">Need 5 min</text>
+
+<path d="M 520 190 L 618 190" class="arrow" marker-end="url(#arrowhead)"/>
+<text x="569" y="180" font-size="10" font-family="Arial" fill="#14532D" text-anchor="middle">Vehicle Moved</text>
+
+<path d="M 520 325 L 715 325 L 715 252" class="arrow" marker-end="url(#arrowhead)"/>
+<text x="618" y="318" font-size="10" font-family="Arial" fill="#14532D">Vehicle Moved</text>
+
+<path d="M 810 190 L 878 190" class="arrow" marker-end="url(#arrowhead)"/>
+<text x="844" y="180" font-size="10" font-family="Arial" fill="#4B5563" text-anchor="middle">Cancel</text>
+</svg>

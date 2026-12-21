@@ -114,7 +114,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-3">
             <ThemeToggle />
             <Link href="/dashboard">
-              <Button size="sm" variant="outline" className="text-xs h-8 border-slate-700 text-slate-200">
+              <Button size="sm" variant="outline" className="text-xs h-8 bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200">
                 Exit to App
               </Button>
             </Link>

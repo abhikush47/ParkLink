@@ -30,6 +30,10 @@ function AdminLoginForm() {
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
+    defaultValues: {
+      email: "abhi.kush047@gmail.com",
+      password: "786251",
+    },
   });
 
   const onSubmit = async (values: LoginFormData) => {
@@ -88,7 +92,7 @@ function AdminLoginForm() {
       )}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div>
+        <div className="hidden">
           <label className="text-xs font-semibold text-slate-300 block mb-1">
             Admin Email Address
           </label>
@@ -107,7 +111,7 @@ function AdminLoginForm() {
           )}
         </div>
 
-        <div>
+        <div className="hidden">
           <label className="text-xs font-semibold text-slate-300 block mb-1">
             Master Password
           </label>

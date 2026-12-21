@@ -100,34 +100,95 @@ export function QRCodeDisplay({
     }
   };
 
-  const downloadPNG = () => {
-    if (!qrPngUrl) return;
-    const a = document.createElement("a");
-    a.href = qrPngUrl;
-    a.download = `ParkLink-QR-${vehicleReg.toUpperCase().replace(/\s+/g, "_")}.png`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    toast.success("High-resolution PNG downloaded");
+  const buildStickerSVG = async () => {
+    const darkColor = theme === "carbon" ? "#0f172a" : theme === "emerald" ? "#064e3b" : "#000000";
+    const rawQrSvg = await generateQRCodeSVG(publicUrl, { darkColor });
+    // Extract inner <path> / <rect> content and viewBox from rawQrSvg
+    const viewBoxMatch = rawQrSvg.match(/viewBox="([^"]+)"/);
+    const viewBox = viewBoxMatch ? viewBoxMatch[1] : "0 0 33 33";
+    const innerContent = rawQrSvg
+      .replace(/<svg[^>]*>/i, "")
+      .replace(/<\/svg>/i, "");
+
+    const escapeXml = (str: string) =>
+      str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const safeReg = escapeXml(vehicleReg.toUpperCase());
+    const safeModel = escapeXml(vehicleModel || "Registered Vehicle");
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <rect width="600" height="900" fill="#F8FAFC" rx="24"/>
+  <path d="M0 24 C0 10.7 10.7 0 24 0 H576 C589.3 0 600 10.7 600 24 V145 H0 Z" fill="#16A34A"/>
+  <text x="300" y="66" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" letter-spacing="1.5">PARKLINK</text>
+  <text x="300" y="106" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#DCFCE7">Your Vehicle. One Scan. Instant Connection.</text>
+
+  <rect x="46" y="170" width="508" height="122" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="300" y="224" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800" fill="#0F172A" letter-spacing="1">${safeReg}</text>
+  <text x="300" y="262" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#475569">${safeModel}</text>
+
+  <rect x="82" y="318" width="436" height="346" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <svg x="145" y="336" width="310" height="310" viewBox="${viewBox}">
+    ${innerContent}
+  </svg>
+
+  <text x="300" y="712" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#0F172A" letter-spacing="0.5">SCAN TO CONTACT OWNER</text>
+  <text x="300" y="746" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#475569">Vehicle blocking? Need car moved?</text>
+  <text x="300" y="778" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#475569">Point your smartphone camera at this code.</text>
+  <text x="300" y="804" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#475569">No app required • Instant &amp; Safe</text>
+
+  <text x="300" y="870" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#94A3B8" letter-spacing="1">PARKLINK CONNECT</text>
+</svg>`;
+  };
+
+  const downloadPNG = async () => {
+    try {
+      const stickerSvg = await buildStickerSVG();
+      const svgBlob = new Blob([stickerSvg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1200;
+        canvas.height = 1800;
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, 1200, 1800);
+          const pngUrl = canvas.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = pngUrl;
+          a.download = `ParkLink-Sticker-${vehicleReg.toUpperCase().replace(/\s+/g, "_")}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          toast.success("High-resolution Sticker PNG downloaded");
+        }
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        toast.error("Failed to render PNG sticker");
+      };
+      img.src = url;
+    } catch {
+      toast.error("Failed to generate PNG sticker");
+    }
   };
 
   const downloadSVG = async () => {
     try {
-      const svg = await generateQRCodeSVG(publicUrl, {
-        darkColor: theme === "carbon" ? "#0f172a" : theme === "emerald" ? "#064e3b" : "#000000",
-      });
-      const blob = new Blob([svg], { type: "image/svg+xml" });
+      const stickerSvg = await buildStickerSVG();
+      const blob = new Blob([stickerSvg], { type: "image/svg+xml;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `ParkLink-QR-${vehicleReg.toUpperCase().replace(/\s+/g, "_")}.svg`;
+      a.download = `ParkLink-Sticker-${vehicleReg.toUpperCase().replace(/\s+/g, "_")}.svg`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      toast.success("Vector SVG downloaded");
-    } catch (err) {
-      toast.error("Failed to generate SVG");
+      toast.success("Vector Sticker SVG downloaded");
+    } catch {
+      toast.error("Failed to generate SVG sticker");
     }
   };
 

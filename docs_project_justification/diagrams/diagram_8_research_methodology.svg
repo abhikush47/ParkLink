@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400">
+<defs>
+  <style>
+    .title { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #14532D; }
+    .subtitle { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; fill: #4B5563; }
+    .box-title { font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; font-size: 14px; fill: #111827; }
+    .box-desc { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; fill: #4B5563; line-height: 1.4; }
+    .pill-text { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 11px; fill: #FFFFFF; }
+    .mono { font-family: 'Courier New', Courier, monospace; font-size: 11px; }
+    .arrow { stroke: #16A34A; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow-dash { stroke: #16A34A; stroke-width: 2; stroke-dasharray: 4,4; fill: none; }
+  </style>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+  </filter>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#16A34A"/>
+  </marker>
+  <marker id="arrowhead-accent" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#14532D"/>
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#FAFAF8" rx="8"/>
+
+<text x="40" y="45" class="title" font-size="22">Figure 8: Academic Research and Engineering Methodology Flowchart</text>
+<text x="40" y="70" class="subtitle">Systematic engineering lifecycle combining rigorous software testing, empirical benchmarking, and pilot deployment</text>
+
+<!-- Phase 1 -->
+<g transform="translate(40, 110)" filter="url(#shadow)">
+  <rect width="180" height="230" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="180" height="32" rx="10" fill="#14532D"/>
+  <text x="90" y="21" class="pill-text" text-anchor="middle">PHASE 1: REQUIREMENTS</text>
+  <text x="15" y="55" class="box-title" font-size="12">Problem Synthesis</text>
+  <text x="15" y="75" class="box-desc">• Campus parking survey</text>
+  <text x="15" y="95" class="box-desc">• Privacy attack modeling</text>
+  <text x="15" y="115" class="box-desc">• Functional requirements</text>
+  <text x="15" y="135" class="box-desc">• Faculty guide review</text>
+  <rect x="15" y="180" width="150" height="30" rx="6" fill="#F0FDF4"/>
+  <text x="90" y="198" font-size="10" font-family="Montserrat" font-weight="700" fill="#14532D" text-anchor="middle">SRS APPROVED</text>
+</g>
+
+<!-- Arrow 1-2 -->
+<path d="M 220 225 L 248 225" class="arrow" marker-end="url(#arrowhead)"/>
+
+<!-- Phase 2 -->
+<g transform="translate(250, 110)" filter="url(#shadow)">
+  <rect width="180" height="230" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="180" height="32" rx="10" fill="#14532D"/>
+  <text x="90" y="21" class="pill-text" text-anchor="middle">PHASE 2: DESIGN</text>
+  <text x="15" y="55" class="box-title" font-size="12">Architecture &amp; Schema</text>
+  <text x="15" y="75" class="box-desc">• Relational RDBMS model</text>
+  <text x="15" y="95" class="box-desc">• RLS security policies</text>
+  <text x="15" y="115" class="box-desc">• State machine logic</text>
+  <text x="15" y="135" class="box-desc">• Telegram webhook spec</text>
+  <rect x="15" y="180" width="150" height="30" rx="6" fill="#F0FDF4"/>
+  <text x="90" y="198" font-size="10" font-family="Montserrat" font-weight="700" fill="#14532D" text-anchor="middle">DESIGN AUDITED</text>
+</g>
+
+<!-- Arrow 2-3 -->
+<path d="M 430 225 L 458 225" class="arrow" marker-end="url(#arrowhead)"/>
+
+<!-- Phase 3 -->
+<g transform="translate(460, 110)" filter="url(#shadow)">
+  <rect width="180" height="230" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="180" height="32" rx="10" fill="#14532D"/>
+  <text x="90" y="21" class="pill-text" text-anchor="middle">PHASE 3: IMPLEMENT</text>
+  <text x="15" y="55" class="box-title" font-size="12">Iterative Build</text>
+  <text x="15" y="75" class="box-desc">• Next.js 15 Full-stack</text>
+  <text x="15" y="95" class="box-desc">• Realtime WebSockets</text>
+  <text x="15" y="115" class="box-desc">• Telegram bot integration</text>
+  <text x="15" y="135" class="box-desc">• HallMark UX refinement</text>
+  <rect x="15" y="180" width="150" height="30" rx="6" fill="#F0FDF4"/>
+  <text x="90" y="198" font-size="10" font-family="Montserrat" font-weight="700" fill="#14532D" text-anchor="middle">SYSTEM DEPLOYED</text>
+</g>
+
+<!-- Arrow 3-4 -->
+<path d="M 640 225 L 668 225" class="arrow" marker-end="url(#arrowhead)"/>
+
+<!-- Phase 4 -->
+<g transform="translate(670, 110)" filter="url(#shadow)">
+  <rect width="180" height="230" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect width="180" height="32" rx="10" fill="#14532D"/>
+  <text x="90" y="21" class="pill-text" text-anchor="middle">PHASE 4: EVALUATION</text>
+  <text x="15" y="55" class="box-title" font-size="12">Empirical Benchmarks</text>
+  <text x="15" y="75" class="box-desc">• k6 load &amp; concurrency</text>
+  <text x="15" y="95" class="box-desc">• Vitest regression tests</text>
+  <text x="15" y="115" class="box-desc">• Webhook latency test</text>
+  <text x="15" y="135" class="box-desc">• SUS usability analysis</text>
+  <rect x="15" y="180" width="150" height="30" rx="6" fill="#F0FDF4"/>
+  <text x="90" y="198" font-size="10" font-family="Montserrat" font-weight="700" fill="#14532D" text-anchor="middle">BENCHMARKED</text>
+</g>
+
+<!-- Arrow 4-5 -->
+<path d="M 850 225 L 878 225" class="arrow" marker-end="url(#arrowhead)"/>
+
+<!-- Phase 5 -->
+<g transform="translate(880, 110)" filter="url(#shadow)">
+  <rect width="180" height="230" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <rect width="180" height="32" rx="10" fill="#16A34A"/>
+  <text x="90" y="21" class="pill-text" text-anchor="middle">PHASE 5: PILOT &amp; DEFENSE</text>
+  <text x="15" y="55" class="box-title" font-size="12">Campus Demonstration</text>
+  <text x="15" y="75" class="box-desc">• 50-100 Vehicle testbed</text>
+  <text x="15" y="95" class="box-desc">• 3 University parking zones</text>
+  <text x="15" y="115" class="box-desc">• Academic project report</text>
+  <text x="15" y="135" class="box-desc">• Department viva defense</text>
+  <rect x="15" y="180" width="150" height="30" rx="6" fill="#DCFCE7"/>
+  <text x="90" y="198" font-size="10" font-family="Montserrat" font-weight="700" fill="#14532D" text-anchor="middle">ACADEMIC DEFENSE</text>
+</g>
+</svg>

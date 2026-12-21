@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440">
+<defs>
+  <style>
+    .title { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #14532D; }
+    .subtitle { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; fill: #4B5563; }
+    .box-title { font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; font-size: 14px; fill: #111827; }
+    .box-desc { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; fill: #4B5563; line-height: 1.4; }
+    .pill-text { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; font-size: 11px; fill: #FFFFFF; }
+    .mono { font-family: 'Courier New', Courier, monospace; font-size: 11px; }
+    .arrow { stroke: #16A34A; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow-dash { stroke: #16A34A; stroke-width: 2; stroke-dasharray: 4,4; fill: none; }
+  </style>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+  </filter>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#16A34A"/>
+  </marker>
+  <marker id="arrowhead-accent" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#14532D"/>
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#FAFAF8" rx="8"/>
+
+<text x="40" y="45" class="title" font-size="22">Figure 4: Dual-Actor User Interaction Flowchart</text>
+<text x="40" y="70" class="subtitle">Asynchronous interaction flow contrasting Visitor (Scanner) actions with Vehicle Owner resolution responses</text>
+
+<!-- Visitor Swimlane -->
+<g transform="translate(40, 100)" filter="url(#shadow)">
+  <rect width="500" height="310" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect width="500" height="32" rx="10" fill="#1D4ED8"/>
+  <rect x="0" y="20" width="500" height="12" fill="#1D4ED8"/>
+  <text x="20" y="22" class="pill-text">ACTOR 1: VISITOR / BLOCKED DRIVER (SCANNER)</text>
+
+  <!-- Flow Boxes -->
+  <g transform="translate(20, 50)">
+    <rect width="460" height="42" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="15" y="26" class="box-title" font-size="12">1. Point smartphone camera at vehicle QR sticker → Tap browser banner</text>
+  </g>
+
+  <g transform="translate(20, 102)">
+    <rect width="460" height="42" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="15" y="26" class="box-title" font-size="12">2. View vehicle profile: Plate, Model, Status, &amp; Active Contact Preferences</text>
+  </g>
+
+  <g transform="translate(20, 154)">
+    <rect width="460" height="42" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="15" y="26" class="box-title" font-size="12">3. Tap 1-Click Alert ("Blocking Vehicle", "Lights On", "Emergency Note")</text>
+  </g>
+
+  <g transform="translate(20, 206)">
+    <rect width="460" height="42" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="15" y="26" class="box-title" font-size="12">4. Alert confirmed on screen → Live WebSocket subscription initialized</text>
+  </g>
+
+  <g transform="translate(20, 258)">
+    <rect width="460" height="42" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="15" y="26" class="box-title" font-size="12">5. Live feedback update received: "Owner Responding: I'm coming" (No refresh)</text>
+  </g>
+</g>
+
+<!-- Owner Swimlane -->
+<g transform="translate(560, 100)" filter="url(#shadow)">
+  <rect width="500" height="310" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+  <rect width="500" height="32" rx="10" fill="#14532D"/>
+  <rect x="0" y="20" width="500" height="12" fill="#14532D"/>
+  <text x="20" y="22" class="pill-text">ACTOR 2: VEHICLE OWNER (NOTIFIED PARTY)</text>
+
+  <g transform="translate(20, 50)">
+    <rect width="460" height="42" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="15" y="26" class="box-title" font-size="12">1. Attending lecture / work meeting away from parking spot</text>
+  </g>
+
+  <g transform="translate(20, 102)">
+    <rect width="460" height="42" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="15" y="26" class="box-title" font-size="12">2. Receives high-priority Telegram Push + In-App Dashboard Notification</text>
+  </g>
+
+  <g transform="translate(20, 154)">
+    <rect width="460" height="42" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="15" y="26" class="box-title" font-size="12">3. Reads incident payload: Vehicle Plate, Issue Category, Timestamp</text>
+  </g>
+
+  <g transform="translate(20, 206)">
+    <rect width="460" height="42" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="15" y="26" class="box-title" font-size="12">4. Taps Telegram Inline Button: [🚗 I'm coming] or [⏳ Need 5 min]</text>
+  </g>
+
+  <g transform="translate(20, 258)">
+    <rect width="460" height="42" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="15" y="26" class="box-title" font-size="12">5. Moves car → Taps [✅ Vehicle Moved] → Incident marked Resolved &amp; logged</text>
+  </g>
+</g>
+
+<!-- Cross-lane coordination arrows -->
+<path d="M 480 220 L 578 220" class="arrow" marker-end="url(#arrowhead)"/>
+<path d="M 580 325 L 482 325" class="arrow" marker-end="url(#arrowhead)"/>
+</svg>

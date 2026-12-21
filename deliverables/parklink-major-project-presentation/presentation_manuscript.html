@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ParkLink 8th-Semester Major Project Justification</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+  @page {
+    size: 16in 9in;
+    margin: 0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #FAFAF8;
+    color: #1F2937;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .slide {
+    width: 16in;
+    height: 9in;
+    page-break-after: always;
+    position: relative;
+    padding: 0.8in 1.0in 0.6in 1.0in;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  /* Slide 1 & 17 Dark Theme */
+  .slide.dark {
+    background: #0B1711;
+    color: #FFFFFF;
+  }
+
+  .slide-header {
+    margin-bottom: 0.35in;
+  }
+  .cat-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12pt;
+    font-weight: 700;
+    color: #16A34A;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .slide.dark .cat-tag {
+    color: #A3E635;
+  }
+  .slide-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 26pt;
+    font-weight: 800;
+    color: #14532D;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .slide.dark .slide-title {
+    color: #FFFFFF;
+  }
+  .slide-subtitle {
+    font-size: 13pt;
+    color: #6B7280;
+    font-weight: 400;
+  }
+  .slide.dark .slide-subtitle {
+    color: #9CA3AF;
+  }
+
+  .banner-box {
+    background: #F0FDF4;
+    border: 2px solid #16A34A;
+    border-radius: 12px;
+    padding: 16px 24px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16pt;
+    font-weight: 700;
+    color: #14532D;
+    margin-bottom: 0.35in;
+  }
+  .banner-box.forest {
+    background: #14532D;
+    color: #FFFFFF;
+    border: none;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.3in;
+    flex: 1;
+  }
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.25in;
+    flex: 1;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.25in;
+    flex: 1;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 0.4in;
+    flex: 1;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    display: flex;
+    flex-direction: column;
+  }
+  .card.dark {
+    background: #102018;
+    border-color: #14532D;
+    color: #FFFFFF;
+  }
+  .card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13.5pt;
+    font-weight: 700;
+    color: #14532D;
+    margin-bottom: 8px;
+  }
+  .card.dark .card-title {
+    color: #A3E635;
+  }
+  .card-status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9pt;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+  .card-desc {
+    font-size: 11pt;
+    color: #374151;
+    line-height: 1.5;
+  }
+  .card.dark .card-desc {
+    color: #D1D5DB;
+  }
+
+  .danger-card {
+    background: #FEF2F2;
+    border: 1.5px solid #F87171;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+  }
+  .danger-card .card-title {
+    color: #991B1B;
+    font-size: 12pt;
+    margin-bottom: 4px;
+  }
+  .danger-card .card-desc {
+    font-size: 10.5pt;
+    color: #4B5563;
+  }
+
+  /* Table styling */
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+  table.comp-table th {
+    background: #14532D;
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11pt;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  table.comp-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 10.5pt;
+    vertical-align: top;
+  }
+  table.comp-table tr:nth-child(even) td {
+    background: #F9FAFB;
+  }
+  table.comp-table td.strong {
+    font-weight: 700;
+    color: #14532D;
+  }
+
+  .img-container {
+    text-align: center;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .img-container img {
+    max-width: 95%;
+    max-height: 5.0in;
+    border-radius: 10px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+
+  .ribbon-bottom {
+    background: #14532D;
+    color: #A3E635;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11pt;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 0.25in;
+    letter-spacing: 0.8px;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide dark" style="justify-content: space-between; padding: 1.0in 1.2in;">
+  <div>
+    <div style="font-family: 'Montserrat', sans-serif; font-size: 13pt; font-weight: 700; color: #16A34A; letter-spacing: 1px;">
+      KIIT DEEMED TO BE UNIVERSITY, BHUBANESWAR · SCHOOL OF COMPUTER ENGINEERING
+    </div>
+    <div style="display: inline-block; background: #14532D; border: 1.5px solid #A3E635; color: #A3E635; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 10pt; margin: 20px 0;">
+      B.TECH CSE 8TH-SEMESTER MAJOR PROJECT JUSTIFICATION
+    </div>
+    <div style="font-family: 'Montserrat', sans-serif; font-size: 58pt; font-weight: 900; color: #FFFFFF; line-height: 1.1;">
+      PARKLINK
+    </div>
+    <div style="font-size: 22pt; color: #A3E635; margin: 10px 0 20px 0; font-weight: 500;">
+      Smart Vehicle Communication &amp; Intelligent Parking Assistance Platform
+    </div>
+    <div style="font-family: 'Montserrat', sans-serif; font-size: 24pt; font-weight: 700; color: #FFFFFF;">
+      Why We Chose ParkLink as Our 8th-Semester Major Project
+    </div>
+    <div style="font-size: 16pt; color: #9CA3AF; font-style: italic; margin-top: 8px;">
+      “Your Vehicle. One Scan. Instant Connection.”
+    </div>
+  </div>
+
+  <div style="background: rgba(16, 32, 24, 0.9); border: 1.5px solid #14532D; border-radius: 12px; padding: 20px 30px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; font-size: 11pt;">
+    <div><strong>Program:</strong> B.Tech in Computer Science and Engineering (8th Semester Capstone)</div>
+    <div><strong>Faculty Guide:</strong> [Faculty Guide Name, Designation, School of Computer Engineering]</div>
+    <div><strong>Student Team:</strong> [Member 1 (Lead), Member 2, Member 3, Member 4, Member 5] (4–5 Members)</div>
+    <div><strong>Academic Session:</strong> 2026 – 2027 · KIIT University, Bhubaneswar, Odisha, India</div>
+  </div>
+</div>
+
+<!-- SLIDE 2: THE IDEA IN ONE SENTENCE -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">The Core Premise</div>
+    <div class="slide-title">What if Every Vehicle Had a Simple Way to Communicate?</div>
+    <div class="slide-subtitle">Bridging physical parking spaces with digital mediation without application friction or privacy compromise.</div>
+  </div>
+
+  <div class="banner-box">
+    “One scan should be enough to connect a vehicle owner with someone who needs their attention.”
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">1. Dynamic Digital Identity</div>
+      <div class="card-desc">Every registered vehicle receives a permanent dynamic QR code mapped to an opaque cryptorandom token. Decouples physical vehicle tags from underlying telephone credentials.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">2. Zero-Install Mobile Ingress</div>
+      <div class="card-desc">Distressed or blocked visitors point their standard smartphone camera at the sticker. Launches an instant web portal with zero app store downloads or mandatory account signups.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">3. Privacy-Preserving Live Relay</div>
+      <div class="card-desc">Visitors submit 1-tap alerts or anonymous messages. Dispatches instant push alerts to the owner's Telegram &amp; Dashboard with interactive 1-tap resolution buttons.</div>
+    </div>
+  </div>
+
+  <div class="ribbon-bottom">
+    VEHICLE STICKER &nbsp;➔&nbsp; CAMERA SCAN &nbsp;➔&nbsp; DYNAMIC PROFILE &nbsp;➔&nbsp; TELEGRAM ALERT &nbsp;➔&nbsp; 1-TAP RESOLUTION
+  </div>
+</div>
+
+<!-- SLIDE 3: THE REAL-WORLD PROBLEM -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">Problem Context</div>
+    <div class="slide-title">A Small Parking Problem. A Daily Communication Challenge.</div>
+    <div class="slide-subtitle">Analyzing the persistent operational failure modes of campus and urban vehicle deadlocks.</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card" style="padding: 28px;">
+      <div class="card-title" style="font-size: 15pt; margin-bottom: 16px;">THE CAMPUS PARKING REALITY</div>
+      <div class="card-desc" style="font-size: 11.5pt; line-height: 1.6;">
+        <p><strong>• High Vehicular Density:</strong> University campuses, IT parks, and residential complexes experience severe spatial parking bottlenecks daily.</p><br>
+        <p><strong>• The Obstruction Event:</strong> Vehicle A unintentionally blocks Vehicle B. The owner of Vehicle A is away attending a lecture, working in a lab, or in an office meeting.</p><br>
+        <p><strong>• Communication Breakdown:</strong> The blocked driver has no direct, immediate way to identify or contact the owner.</p><br>
+        <p><strong>• Escalation &amp; Frustration:</strong> Routine disputes escalate into heated confrontations, security calls, towing requests, or missed academic commitments.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="danger-card">
+        <div class="card-title">1. Owner Identification Void</div>
+        <div class="card-desc">No centralized lookup connecting physical license plates to students/staff without manual logbook searches.</div>
+      </div>
+      <div class="danger-card">
+        <div class="card-title">2. Severe Operational Latency</div>
+        <div class="card-desc">Motorists spend 20 to 45 minutes searching classrooms or canteens on foot, causing substantial productivity loss.</div>
+      </div>
+      <div class="danger-card">
+        <div class="card-title">3. Strained Campus Security Staff</div>
+        <div class="card-desc">Security guards are distracted from vital campus safety tasks to mediate petty parking blockages.</div>
+      </div>
+      <div class="danger-card">
+        <div class="card-title">4. Critical Personal Privacy Risks</div>
+        <div class="card-desc">Handwritten phone numbers on windshield slips expose owners (especially female students) to harassment and spam.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: WHY WE CHOSE THIS PROBLEM -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">Project Motivation</div>
+    <div class="slide-title">We Wanted to Build Something People Actually Need.</div>
+    <div class="slide-subtitle">Stepping beyond superficial demonstrations to solve an authentic, observable human challenge.</div>
+  </div>
+
+  <div class="banner-box forest">
+    “We did not want to build another application just to complete an academic requirement. We wanted to solve a problem that people genuinely experience every single day.”
+  </div>
+
+  <div class="grid-5">
+    <div class="card">
+      <div class="card-title">1. Real Relevance</div>
+      <div class="card-desc">Direct societal impact in universities, corporate campuses, and residential welfare associations (RWAs).</div>
+    </div>
+    <div class="card">
+      <div class="card-title">2. Multi-CSE Scope</div>
+      <div class="card-desc">Harmonious convergence of databases, cloud infrastructure, web engineering, security, and HCI.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">3. Complete Product</div>
+      <div class="card-desc">Understanding the full production lifecycle: design, security hardening, automated testing, and telemetry.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">4. Privacy Ethos</div>
+      <div class="card-desc">Upholding modern digital privacy principles by eliminating public telephonic credential exposure.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">5. Empirical Study</div>
+      <div class="card-desc">Formulating benchmarkable hypotheses: measuring latency, load capacity, and conducting a live campus pilot.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: EXISTING APPROACHES -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">Comparative Analysis</div>
+    <div class="slide-title">Why Existing Approaches Are Not Enough.</div>
+    <div class="slide-subtitle">Evaluating the limitations of conventional parking communication methods against ParkLink.</div>
+  </div>
+
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>Existing Approach</th>
+        <th>Operating Mechanism</th>
+        <th>Inherent Limitations</th>
+        <th>ParkLink Architectural Advantage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Public Contact Notes</strong></td>
+        <td>Handwritten phone slip on windshield</td>
+        <td>Severe privacy vulnerability, phone harvesting, unsolicited spam/harassment.</td>
+        <td class="strong">Opaque random token QR proxy; phone numbers stay strictly confidential.</td>
+      </tr>
+      <tr>
+        <td><strong>Informal Chat Groups</strong></td>
+        <td>Hostel / society WhatsApp groups</td>
+        <td>Low signal-to-noise ratio, delayed reads, notification fatigue, unorganized pleas.</td>
+        <td class="strong">Private direct push dispatch to verified owner with 1-tap action buttons.</td>
+      </tr>
+      <tr>
+        <td><strong>Manual Security Staff</strong></td>
+        <td>Inquiring with campus security personnel</td>
+        <td>High operational delay (20–45 min), guard unavailability, adversarial confrontations.</td>
+        <td class="strong">Instant notification delivery in &lt; 500 ms without requiring guard mediation.</td>
+      </tr>
+      <tr>
+        <td><strong>Static QR Contact Cards</strong></td>
+        <td>Static vCard / generic QR stickers</td>
+        <td>Contact info becomes outdated; cannot send structured alerts or track resolution.</td>
+        <td class="strong">Dynamic cloud profile, permanent URL, interactive Telegram bot callbacks.</td>
+      </tr>
+      <tr>
+        <td><strong>Native Parking Apps</strong></td>
+        <td>Specialized mobile apps on App Stores</td>
+        <td>High adoption barrier: motorists will not download an app just to report 1 blockage.</td>
+        <td class="strong">Zero-install web PWA; instant camera scan runs in native mobile browser.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SLIDE 6: OUR PROPOSED SOLUTION -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">The Proposed Solution</div>
+    <div class="slide-title">Introducing ParkLink: Cloud-Based, Privacy-Aware Vehicle Communication.</div>
+    <div class="slide-subtitle">A modern digital infrastructure bridging physical vehicles with real-time cloud notifications.</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card" style="padding: 26px;">
+      <div class="card-title" style="font-size: 14pt; margin-bottom: 14px;">CORE ARCHITECTURAL POSITIONING</div>
+      <div class="card-desc" style="font-size: 11pt; line-height: 1.6;">
+        <p><strong>• Integrated Cloud Infrastructure:</strong> Connects vehicle owners, visitors, and campus administrators into one unified event-driven system.</p><br>
+        <p><strong>• Decoupled Physical-Digital Binding:</strong> The QR sticker encodes a permanent URL containing an opaque 10-character token (<span class="mono">wtuj2r4LVY</span>), NOT personal phone numbers.</p><br>
+        <p><strong>• Permanent Physical Tags:</strong> Owners can update license plate, color, parking bay, or phone preferences without reprinting stickers.</p><br>
+        <p><strong>• 1-Click Token Invalidation:</strong> In the event of sticker loss or compromise, owners can rotate the token with one click, instantly invalidating the old QR.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="background: #F0FDF4; border: 1.5px solid #16A34A; padding: 12px 18px; margin-bottom: 10px;">
+        <div class="card-title" style="font-size: 11pt; margin-bottom: 2px;">Step 1: Vehicle Enrollment</div>
+        <div class="card-desc" style="font-size: 9.5pt;">Owner signs up &amp; registers vehicle details via secure authenticated dashboard.</div>
+      </div>
+      <div class="card" style="background: #F0FDF4; border: 1.5px solid #16A34A; padding: 12px 18px; margin-bottom: 10px;">
+        <div class="card-title" style="font-size: 11pt; margin-bottom: 2px;">Step 2: Dynamic QR Generation</div>
+        <div class="card-desc" style="font-size: 9.5pt;">Platform generates opaque random token &amp; 5 designer printable sticker themes.</div>
+      </div>
+      <div class="card" style="background: #F0FDF4; border: 1.5px solid #16A34A; padding: 12px 18px; margin-bottom: 10px;">
+        <div class="card-title" style="font-size: 11pt; margin-bottom: 2px;">Step 3: Physical Windshield Tag</div>
+        <div class="card-desc" style="font-size: 9.5pt;">Durable weatherproof QR sticker affixed to vehicle windshield or bike chassis.</div>
+      </div>
+      <div class="card" style="background: #F0FDF4; border: 1.5px solid #16A34A; padding: 12px 18px; margin-bottom: 10px;">
+        <div class="card-title" style="font-size: 11pt; margin-bottom: 2px;">Step 4: Camera Scan Ingress</div>
+        <div class="card-desc" style="font-size: 9.5pt;">Blocked motorist points native smartphone camera at QR code (zero app install).</div>
+      </div>
+      <div class="card" style="background: #F0FDF4; border: 1.5px solid #16A34A; padding: 12px 18px; margin-bottom: 10px;">
+        <div class="card-title" style="font-size: 11pt; margin-bottom: 2px;">Step 5: 1-Tap Incident Alert</div>
+        <div class="card-desc" style="font-size: 9.5pt;">Visitor selects standardized alert ('Vehicle Blocking', 'Lights ON', etc.).</div>
+      </div>
+      <div class="card" style="background: #F0FDF4; border: 1.5px solid #16A34A; padding: 12px 18px;">
+        <div class="card-title" style="font-size: 11pt; margin-bottom: 2px;">Step 6: Live Real-Time Resolution</div>
+        <div class="card-desc" style="font-size: 9.5pt;">Owner receives instant Telegram push with buttons; visitor sees live status update.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: HOW PARKLINK WORKS -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">Process Engineering</div>
+    <div class="slide-title">From QR Scan to Instant Communication.</div>
+    <div class="slide-subtitle">End-to-end operational sequence illustrating data flow from physical scan to resolution.</div>
+  </div>
+
+  <div class="img-container">
+    <img src="file:///Volumes/T7 Shield/Projects/Parklink/deliverables/parklink-major-project-presentation/ParkLink_Presentation_Assets/diagram_2_qr_workflow.png" alt="Workflow Diagram" />
+  </div>
+
+  <div class="card" style="margin-top: 0.2in; padding: 14px 20px; background: #FFFFFF; border: 1.5px solid #16A34A;">
+    <div style="font-size: 10.5pt; font-weight: 700; color: #14532D;">
+      KEY WORKFLOW HIGHLIGHT: Zero client application installation. When a visitor taps an alert, Supabase Realtime Change Data Capture (CDC) streams the owner's response directly to the visitor's viewport over WebSockets without manual page refresh.
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: CORE PRODUCT CAPABILITIES -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">Functional Decomposition</div>
+    <div class="slide-title">More Than a QR Code: Six Core Software Modules.</div>
+    <div class="slide-subtitle">Classifying implemented working features versus planned extensions based on codebase audit.</div>
+  </div>
+
+  <div class="grid-3" style="grid-template-rows: repeat(2, 1fr);">
+    <div class="card">
+      <div class="card-title">Module 1: Vehicle Identity</div>
+      <div class="card-status" style="color: #16A34A;">STATUS: IMPLEMENTED &amp; WORKING</div>
+      <div class="card-desc">Multi-vehicle portfolio, opaque CSPRNG tokens, 5 printable sticker themes, 1-click token rotation.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Module 2: Privacy Relay</div>
+      <div class="card-status" style="color: #16A34A;">STATUS: IMPLEMENTED &amp; WORKING</div>
+      <div class="card-desc">Masked two-way communication, anti-abuse input sanitation, zero telephone number disclosure.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Module 3: Parking Alert Engine</div>
+      <div class="card-status" style="color: #16A34A;">STATUS: IMPLEMENTED &amp; WORKING</div>
+      <div class="card-desc">1-Tap standardized alerts, finite state machine (Pending ➔ Responding ➔ Delayed ➔ Resolved).</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Module 4: Telegram Gateway</div>
+      <div class="card-status" style="color: #16A34A;">STATUS: IMPLEMENTED &amp; WORKING</div>
+      <div class="card-desc">Deep-link account binding, inline keyboard push notifications, HMAC webhook verification.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Module 5: Incident Analytics</div>
+      <div class="card-status" style="color: #D97706;">STATUS: PARTIALLY IMPLEMENTED</div>
+      <div class="card-desc">Response latency metrics, incident volumes, bot delivery logs; spatial campus heatmap designed.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Module 6: Campus Administration</div>
+      <div class="card-status" style="color: #2563EB;">STATUS: PLANNED FOR PILOT</div>
+      <div class="card-desc">Campus fleet oversight, batch CSV sticker generation, parking zone space management.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: WHY THIS IS A CSE MAJOR PROJECT -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">Academic Relevance</div>
+    <div class="slide-title">One Project. Multiple Computer Science Disciplines.</div>
+    <div class="slide-subtitle">Mapping ParkLink's practical implementation directly to the B.Tech CSE core curriculum.</div>
+  </div>
+
+  <div class="grid-3" style="grid-template-rows: repeat(2, 1fr);">
+    <div class="card">
+      <div class="card-title">Database Systems (DBMS)</div>
+      <div class="card-desc">
+        • PostgreSQL 15 Relational Schema<br>
+        • 3NF Normalization &amp; Foreign Keys<br>
+        • Row Level Security (RLS) Policies<br>
+        • Change Data Capture (WAL) Streaming
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Software Engineering</div>
+      <div class="card-desc">
+        • IEEE 830 SRS Specification<br>
+        • Modular Component Architecture<br>
+        • TypeScript Static Type Safety<br>
+        • Automated Vitest Regression CI/CD
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Networks &amp; Web Protocols</div>
+      <div class="card-desc">
+        • HTTP/2 &amp; TLS 1.3 Encryption<br>
+        • RESTful API Contract Design<br>
+        • Asynchronous Webhook Handlers<br>
+        • Persistent Full-Duplex WebSockets
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Cloud &amp; Serverless</div>
+      <div class="card-desc">
+        • Vercel Edge Runtime Deployment<br>
+        • Supabase Managed BaaS<br>
+        • Serverless Event-Driven Workers<br>
+        • Cold-Start Latency Optimization
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Information Security</div>
+      <div class="card-desc">
+        • CSPRNG Cryptographic Tokens<br>
+        • Salted Bcrypt Password Hashing<br>
+        • JWT Session Authentication<br>
+        • Webhook HMAC Secret Verification
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Human-Computer Interaction</div>
+      <div class="card-desc">
+        • Mobile-First Ergonomic Targets<br>
+        • Sub-Second Cognitive Workflows<br>
+        • Outdoor High-Contrast Visibility<br>
+        • Standardized SUS Usability Testing
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: TECHNICAL ARCHITECTURE -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">System Topology</div>
+    <div class="slide-title">Engineered as a Scalable Cloud-Based Platform.</div>
+    <div class="slide-subtitle">Multi-tier cloud deployment topology connecting client interfaces, serverless APIs, and BaaS infrastructure.</div>
+  </div>
+
+  <div class="img-container">
+    <img src="file:///Volumes/T7 Shield/Projects/Parklink/deliverables/parklink-major-project-presentation/ParkLink_Presentation_Assets/diagram_3_system_architecture.png" alt="Architecture Diagram" />
+  </div>
+
+  <div class="ribbon-bottom" style="margin-top: 0.2in;">
+    CORE PRODUCTION STACK: Next.js 15 (App Router) · TypeScript 5 · Tailwind CSS · PostgreSQL 15 · Supabase Realtime &amp; Auth · Telegram Bot API · Vercel Edge · Vitest · k6
+  </div>
+</div>
+
+<!-- SLIDE 11: SECURITY AND PRIVACY BY DESIGN -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">Security Architecture</div>
+    <div class="slide-title">Communication Without Unnecessary Exposure.</div>
+    <div class="slide-subtitle">Adhering to Privacy-by-Design and strict zero-trust multi-tenant isolation.</div>
+  </div>
+
+  <div class="banner-box">
+    GOVERNING SECURITY PRINCIPLE: “A QR code identifies a vehicle profile. It does not prove ownership of that vehicle, nor does it disclose personal telephonic credentials.”
+  </div>
+
+  <div class="grid-3" style="grid-template-rows: repeat(2, 1fr);">
+    <div class="card">
+      <div class="card-title">1. Opaque Token Abstraction</div>
+      <div class="card-desc">10-character cryptorandom tokens (<span class="mono">wtuj2r4LVY</span>). Zero internal database IDs, emails, or phone numbers embedded in QR matrix.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">2. Row-Level Security (RLS)</div>
+      <div class="card-desc">PostgreSQL security policies guarantee authenticated users can only view and mutate their own vehicle records, preventing lateral tampering.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">3. Webhook HMAC Verification</div>
+      <div class="card-desc">Telegram webhook verified via <span class="mono">X-Telegram-Bot-Api-Secret-Token</span> header; prevents spoofing, unauthorized mutations, and replay attacks.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">4. Idempotent State Machine</div>
+      <div class="card-desc">Alert callbacks enforce strict valid transitions (Pending ➔ Responding ➔ Resolved); once resolved, alerts cannot be reopened through old buttons.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">5. 1-Click Token Rotation</div>
+      <div class="card-desc">If a physical sticker is damaged, stolen, or compromised, owners can rotate the token with one click, immediately invalidating the old QR URL.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">6. API Rate Limiting</div>
+      <div class="card-desc">Edge rate limiting thwarts DoS flood attacks; Zod runtime schema validation sanitizes and blocks malicious script injections.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 12: RESEARCH OBJECTIVES AND QUESTIONS -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">Academic Research</div>
+    <div class="slide-title">Beyond Building. We Want to Measure.</div>
+    <div class="slide-subtitle">Formulating empirical research questions and benchmarkable engineering hypotheses.</div>
+  </div>
+
+  <div class="banner-box forest" style="text-align: left; padding: 18px 26px;">
+    <div style="font-size: 11pt; color: #A3E635; margin-bottom: 6px; text-transform: uppercase;">Primary Research Objective</div>
+    <div style="font-size: 13pt; line-height: 1.45; font-weight: 500;">
+      “To design, develop, and empirically evaluate a scalable, privacy-aware vehicle communication platform that enables real-time resolution of parking obstructions through dynamic QR identification and cloud-based notification infrastructure.”
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="padding: 14px 20px; margin-bottom: 10px;">
+      <div class="card-desc"><strong>RQ1 (Privacy Efficacy):</strong> How effectively does an opaque token-based dynamic QR proxy eliminate personal contact exposure without diminishing communication success rates?</div>
+    </div>
+    <div class="card" style="padding: 14px 20px; margin-bottom: 10px;">
+      <div class="card-desc"><strong>RQ2 (Dispatch Latency):</strong> What is the end-to-end latency distribution (p50, p90, p99) from visitor alert submission to owner push notification and resolution?</div>
+    </div>
+    <div class="card" style="padding: 14px 20px; margin-bottom: 10px;">
+      <div class="card-desc"><strong>RQ3 (System Concurrency):</strong> How does system response latency, error rate, and throughput behave when subjected to simulated concurrent loads from 50 to 500 virtual users?</div>
+    </div>
+    <div class="card" style="padding: 14px 20px; margin-bottom: 10px;">
+      <div class="card-desc"><strong>RQ4 (State Determinism):</strong> Does the cryptographic HMAC webhook architecture guarantee idempotent state transitions and prevent replay attacks under concurrent callback bursts?</div>
+    </div>
+    <div class="card" style="padding: 14px 20px;">
+      <div class="card-desc"><strong>RQ5 (Spatial Telemetry):</strong> Can aggregated parking incident telemetry identify localized spatial bottlenecks and peak temporal windows to assist campus security?</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 13: HOW WE WILL EVALUATE THE PROJECT -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">Experimental Methodology</div>
+    <div class="slide-title">Real Results. Measurable Engineering.</div>
+    <div class="slide-subtitle">Multi-tiered evaluation framework combining automated testing, stress profiling, and pilot studies.</div>
+  </div>
+
+  <div class="grid-5">
+    <div class="card">
+      <div class="card-title">1. Functional Tests</div>
+      <div class="card-desc">• Vitest unit testing<br>• Playwright headless E2E<br>• 100% path coverage for state machine &amp; webhook</div>
+    </div>
+    <div class="card">
+      <div class="card-title">2. Load Benchmarks</div>
+      <div class="card-desc">• k6 distributed load testing<br>• Simulated 50 to 500 VUs<br>• Target: p95 latency &lt; 250ms for QR profile loads</div>
+    </div>
+    <div class="card">
+      <div class="card-title">3. Security Audit</div>
+      <div class="card-desc">• Automated RLS bypass tests<br>• Token enumeration checks<br>• HMAC secret tamper checks<br>• Input injection fuzzing</div>
+    </div>
+    <div class="card">
+      <div class="card-title">4. Usability (SUS)</div>
+      <div class="card-desc">• Standardized SUS study<br>• 30 voluntary campus testers<br>• Task completion time &amp; score (Target: SUS ≥ 80)</div>
+    </div>
+    <div class="card">
+      <div class="card-title">5. Campus Pilot</div>
+      <div class="card-desc">• 50–100 registered vehicles<br>• 2–3 KIIT parking zones<br>• 2–4 weeks observation<br>• Actual incident resolution data</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 0.3in; background: #F0FDF4; border: 1.5px solid #16A34A; padding: 14px 20px;">
+    <div style="font-size: 10pt; font-weight: 700; color: #14532D;">
+      ACADEMIC INTEGRITY NOTE: These evaluation metrics and pilot parameters represent our proposed research and testing framework for the 8th semester. In adherence to scientific ethics, no performance numbers or pilot results are fabricated.
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 14: WHY PARKLINK CAN GROW BEYOND KIIT -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">Commercial &amp; Future Scope</div>
+    <div class="slide-title">Start with a Campus. Build for Multiple Institutions.</div>
+    <div class="slide-subtitle">A clear SaaS expansion trajectory translating an academic capstone into a viable B2B software venture.</div>
+  </div>
+
+  <div class="grid-4" style="margin-bottom: 0.3in;">
+    <div class="card">
+      <div class="card-title">Phase 1: KIIT University</div>
+      <div class="card-desc">Initial campus testbed, controlled pilot (50–100 vehicles), user feedback, and academic defense.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Phase 2: Higher Education</div>
+      <div class="card-desc">Expansion across multi-campus universities, engineering colleges, medical campuses, and dormitories.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Phase 3: Residential Societies</div>
+      <div class="card-desc">Gated apartment complexes, Resident Welfare Associations (RWAs), and visitor parking resolution.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Phase 4: Commercial Facilities</div>
+      <div class="card-desc">Corporate IT parks, multi-tenant commercial centers, hospital emergency bays, and airport parking.</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding: 24px;">
+    <div class="card-title" style="margin-bottom: 12px;">COMMERCIAL SAAS EXTENSIONS &amp; ADVANCED ROADMAP</div>
+    <div class="card-desc" style="line-height: 1.6;">
+      <p><strong>• B2B Institutional Subscriptions:</strong> Tiered SaaS pricing for educational institutions and corporate parks based on registered vehicle fleets.</p>
+      <p><strong>• Physical Fulfillment Pipeline:</strong> Partnership with specialized printing providers for high-volume waterproof vinyl sticker manufacturing.</p>
+      <p><strong>• ANPR Camera Integration:</strong> Automatic Number Plate Recognition optical sync connecting physical parking gates with digital QR tokens.</p>
+      <p><strong>• Multi-Channel Gateway Redundancy:</strong> Seamless failover to WhatsApp Business API and SMS gateways for non-Telegram users.</p>
+      <p><strong>• IoT Boom Barrier Webhooks:</strong> Hardware integration with parking barrier arms lifting automatically upon verified QR scan.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 15: TEAM STRUCTURE AND EXECUTION -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">Project Governance</div>
+    <div class="slide-title">A Collaborative Engineering Project.</div>
+    <div class="slide-subtitle">Equitable responsibility delegation across architecture, frontend, backend, real-time, and QA.</div>
+  </div>
+
+  <div class="grid-5">
+    <div class="card">
+      <div class="card-title" style="font-size: 11pt;">Member 1: Architect</div>
+      <div class="mono" style="font-size: 9pt; color: #6B7280; margin-bottom: 8px;">[Student Name 1]<br>Roll: [Roll 1]</div>
+      <div class="card-desc" style="font-size: 9.5pt;">• Overall system design<br>• Deployment orchestration<br>• API contract specs<br>• Technical documentation</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="font-size: 11pt;">Member 2: Frontend</div>
+      <div class="mono" style="font-size: 9pt; color: #6B7280; margin-bottom: 8px;">[Student Name 2]<br>Roll: [Roll 2]</div>
+      <div class="card-desc" style="font-size: 9.5pt;">• Next.js App Router UI<br>• Mobile QR scan portal<br>• Owner dashboard<br>• Ergonomic HCI design</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="font-size: 11pt;">Member 3: Backend</div>
+      <div class="mono" style="font-size: 9pt; color: #6B7280; margin-bottom: 8px;">[Student Name 3]<br>Roll: [Roll 3]</div>
+      <div class="card-desc" style="font-size: 9.5pt;">• PostgreSQL schemas<br>• Row-Level Security<br>• Supabase Auth flows<br>• API security audit</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="font-size: 11pt;">Member 4: Real-Time</div>
+      <div class="mono" style="font-size: 9pt; color: #6B7280; margin-bottom: 8px;">[Student Name 4]<br>Roll: [Roll 4]</div>
+      <div class="card-desc" style="font-size: 9.5pt;">• Real-time alerts<br>• Telegram Bot API<br>• Webhook HMAC check<br>• WebSocket streams</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="font-size: 11pt;">Member 5: QA &amp; Data</div>
+      <div class="mono" style="font-size: 9pt; color: #6B7280; margin-bottom: 8px;">[Student Name 5]<br>Roll: [Roll 5]</div>
+      <div class="card-desc" style="font-size: 9.5pt;">• Telemetry dashboards<br>• Vitest regression suite<br>• k6 load &amp; stress test<br>• SUS study coordination</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 0.3in; background: #F0FDF4; border: 1.5px solid #16A34A; padding: 12px 18px;">
+    <div style="font-size: 9.5pt; font-weight: 700; color: #14532D;">
+      NOTE: In the event of a 4-member team configuration, Analytics &amp; QA responsibilities are consolidated seamlessly between the Project Lead (benchmarking &amp; telemetry) and Backend Engineer (test suites &amp; load tests).
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 16: DEVELOPMENT ROADMAP -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="cat-tag">Execution Schedule</div>
+    <div class="slide-title">From Working Application to Research-Validated Product.</div>
+    <div class="slide-subtitle">Proposed 16-week execution timeline mapped to the KIIT 8th-semester academic calendar.</div>
+  </div>
+
+  <div class="img-container">
+    <img src="file:///Volumes/T7 Shield/Projects/Parklink/deliverables/parklink-major-project-presentation/ParkLink_Presentation_Assets/diagram_9_timeline_roadmap.png" alt="Gantt Roadmap" />
+  </div>
+
+  <div class="card" style="margin-top: 0.2in; padding: 14px 22px; background: #FFFFFF; border: 1.5px solid #16A34A;">
+    <div style="font-size: 10pt; font-weight: 700; color: #14532D; margin-bottom: 4px;">FORMAL ACADEMIC EVALUATION CHECKPOINTS</div>
+    <div style="font-size: 9.5pt; color: #374151;">
+      • Checkpoint 1 (W2): Guide Review &amp; SRS Approval &nbsp;|&nbsp; • Checkpoint 2 (W8): Mid-Semester Progress Review &amp; Demo<br>
+      • Checkpoint 3 (W12): Pilot Evaluation &amp; Usability Data Review &nbsp;|&nbsp; • Checkpoint 4 (W16): Final Project Thesis Defense &amp; Viva Voce
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 17: CLOSING -->
+<div class="slide dark" style="justify-content: space-between; padding: 0.9in 1.2in;">
+  <div>
+    <div style="font-family: 'Montserrat', sans-serif; font-size: 13pt; font-weight: 700; color: #16A34A; letter-spacing: 1px;">
+      MAJOR PROJECT JUSTIFICATION CONCLUSION
+    </div>
+    <div style="font-family: 'Montserrat', sans-serif; font-size: 32pt; font-weight: 800; color: #FFFFFF; line-height: 1.2; margin: 16px 0 24px 0;">
+      “We chose ParkLink because we wanted our final-year project to be more than an academic submission.”
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+      <div class="card dark" style="padding: 16px 20px;">
+        <div style="font-size: 11pt; color: #FFFFFF;"><strong>1. Solve a Genuine Problem:</strong> Addressing an authentic daily friction point experienced by students, faculty, and motorists.</div>
+      </div>
+      <div class="card dark" style="padding: 16px 20px;">
+        <div style="font-size: 11pt; color: #FFFFFF;"><strong>2. Apply Full CSE Curriculum:</strong> Unifying database engineering, distributed systems, cloud computing, security, and HCI.</div>
+      </div>
+      <div class="card dark" style="padding: 16px 20px;">
+        <div style="font-size: 11pt; color: #FFFFFF;"><strong>3. Build a Hardened Product:</strong> Crafting production-grade software with strict security, automated tests, and telemetry.</div>
+      </div>
+      <div class="card dark" style="padding: 16px 20px;">
+        <div style="font-size: 11pt; color: #FFFFFF;"><strong>4. Ethical Privacy Engineering:</strong> Implementing privacy-by-design to protect personal mobile numbers from public exposure.</div>
+      </div>
+      <div class="card dark" style="padding: 16px 20px;">
+        <div style="font-size: 11pt; color: #FFFFFF;"><strong>5. Empirical Scientific Rigor:</strong> Conducting benchmarkable performance profiling, load testing, and a real campus pilot.</div>
+      </div>
+      <div class="card dark" style="padding: 16px 20px;">
+        <div style="font-size: 11pt; color: #FFFFFF;"><strong>6. Viable SaaS Potential:</strong> Creating a commercial multi-institution platform capable of growing beyond graduation.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: #14532D; border: 2px solid #A3E635; border-radius: 12px; padding: 20px; text-align: center;">
+    <div style="font-family: 'Montserrat', sans-serif; font-size: 18pt; font-weight: 800; color: #A3E635;">
+      “A real problem. An engineered solution. A product built to create value beyond the classroom.”
+    </div>
+    <div style="font-size: 12pt; color: #FFFFFF; margin-top: 6px;">
+      PARKLINK — Your Vehicle. One Scan. Instant Connection. · KIIT School of Computer Engineering · Thank You
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
