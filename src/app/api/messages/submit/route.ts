@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { anonymousMessageSubmissionSchema } from "@/lib/validations";
 import { dispatchTelegramAnonymousMessage } from "@/lib/telegram";
 import { sendWebPushToUser } from "@/lib/web-push";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createAdminClient } from "@/lib/supabase/server";
 
 export async function POST(request: NextRequest) {
   try {
