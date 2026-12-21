@@ -46,6 +46,7 @@ export async function sendWebPushToUser(userId: string, payload: WebPushPayload)
         );
         sent++;
       } catch (err: any) {
+        console.error("[WebPush Send Error]", err?.statusCode, err?.body || err?.message);
         if (err?.statusCode === 410 || err?.statusCode === 404) {
           expiredIds.push(sub.id);
         }
