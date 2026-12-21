@@ -42,7 +42,11 @@ export async function sendWebPushToUser(userId: string, payload: WebPushPayload)
             endpoint: sub.endpoint,
             keys: { p256dh: sub.p256dh, auth: sub.auth },
           },
-          JSON.stringify(payload)
+          JSON.stringify(payload),
+          {
+            urgency: "high",
+            TTL: 86400,
+          }
         );
         sent++;
       } catch (err: any) {
