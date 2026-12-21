@@ -20,11 +20,11 @@ export function checkCooldown(ip: string, key: string): { allowed: boolean; retr
 
   // Periodic cleanup to prevent unbounded memory growth
   if (cooldownMap.size > 5000) {
-    for (const [k, ts] of cooldownMap.entries()) {
+    cooldownMap.forEach((ts, k) => {
       if (now - ts > COOLDOWN_MS) {
         cooldownMap.delete(k);
       }
-    }
+    });
   }
 
   return { allowed: true };
