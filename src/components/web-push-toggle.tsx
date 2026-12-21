@@ -88,7 +88,8 @@ export function WebPushToggle() {
           body: JSON.stringify(sub.toJSON()),
         });
         if (!res.ok) {
-          throw new Error("Failed to save push subscription");
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || "Failed to save push subscription");
         }
         setEnabled(true);
         toast.success("Browser push notifications enabled!");

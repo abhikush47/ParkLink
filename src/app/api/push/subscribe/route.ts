@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClientServer } from "@/lib/supabase/server";
+import { createClientServer, createAdminClient } from "@/lib/supabase/server";
 
 export async function POST(req: NextRequest) {
   try {
@@ -22,7 +22,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid subscription payload" }, { status: 400 });
     }
 
-    const { error } = await supabase.from("web_push_subscriptions").upsert(
+    const admin = createAdminClient();
+    const db = admin || supabase;
+
+    const { error } = await db.from("web_push_subscriptions").upsert(
       {
         user_id: user.id,
         endpoint,
