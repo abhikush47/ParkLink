@@ -19,11 +19,23 @@ function urlBase64ToUint8Array(base64String: string) {
 export function WebPushToggle() {
   const toast = useToast();
   const [supported, setSupported] = useState(false);
+  const [isIosNotStandalone, setIsIosNotStandalone] = useState(false);
   const [enabled, setEnabled] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined" && "serviceWorker" in navigator && "PushManager" in window) {
+    if (typeof window === "undefined") return;
+    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      Boolean((navigator as any).standalone);
+
+    if (isIos && !isStandalone) {
+      setIsIosNotStandalone(true);
+      return;
+    }
+
+    if ("serviceWorker" in navigator && "PushManager" in window) {
       setSupported(true);
       navigator.serviceWorker.register("/sw.js").then((reg) => {
         reg.pushManager.getSubscription().then((sub) => {
@@ -95,6 +107,22 @@ export function WebPushToggle() {
       setLoading(false);
     }
   };
+
+  if (isIosNotStandalone) {
+    return (
+      <div className="flex items-start gap-3 p-4 rounded-xl border border-border bg-card">
+        <div className="h-9 w-9 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+          <Bell className="h-4 w-4" />
+        </div>
+        <div>
+          <p className="text-sm font-semibold">Enable iOS Push Notifications</p>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            On iPhone/iPad: tap <strong>Share</strong> ➔ <strong>Add to Home Screen</strong>, open ParkLink from your Home Screen, then tap <strong>Enable Push</strong>.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (!supported) return null;
 

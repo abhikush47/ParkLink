@@ -19,8 +19,14 @@ export const metadata: Metadata = {
     "blocking vehicle",
   ],
   authors: [{ name: "ParkLink Team" }],
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "ParkLink",
+  },
   icons: {
     icon: "/favicon.ico",
+    apple: "/favicon.ico",
   },
 };
 
