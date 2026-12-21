@@ -140,16 +140,41 @@ export function WebPushToggle() {
           </p>
         </div>
       </div>
-      <Button
-        size="sm"
-        variant={enabled ? "outline" : "default"}
-        onClick={handleToggle}
-        disabled={loading}
-        className="shrink-0 text-xs"
-      >
-        {loading && <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />}
-        {enabled ? "Disable" : "Enable Push"}
-      </Button>
+      <div className="flex items-center gap-2 shrink-0">
+        {enabled && (
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={async () => {
+              setLoading(true);
+              try {
+                const res = await fetch("/api/push/test", { method: "POST" });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || "Test failed");
+                toast.success(`Test push sent (${data.sent} device${data.sent === 1 ? "" : "s"})`);
+              } catch (e: any) {
+                toast.error(e.message || "Could not send test push");
+              } finally {
+                setLoading(false);
+              }
+            }}
+            disabled={loading}
+            className="text-xs"
+          >
+            Test
+          </Button>
+        )}
+        <Button
+          size="sm"
+          variant={enabled ? "outline" : "default"}
+          onClick={handleToggle}
+          disabled={loading}
+          className="text-xs"
+        >
+          {loading && <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />}
+          {enabled ? "Disable" : "Enable Push"}
+        </Button>
+      </div>
     </div>
   );
 }

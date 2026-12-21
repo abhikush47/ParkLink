@@ -10,10 +10,7 @@ self.addEventListener("push", function (event) {
   const title = data.title || "ParkLink Notification";
   const options = {
     body: data.body || "You have a new parking update.",
-    icon: "/favicon.ico",
-    badge: "/favicon.ico",
     data: { url: data.url || "/dashboard/alerts" },
-    requireInteraction: true,
   };
 
   event.waitUntil(self.registration.showNotification(title, options));
